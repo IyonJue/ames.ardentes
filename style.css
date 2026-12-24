@@ -1290,3 +1290,51 @@ footer {
 }
 .tree-row .flip-card { width: 210px; max-width: 44vw; }
 @media (max-width: 560px) { .tree-row .flip-card { width: 150px; } }
+
+/* ====== CARNET DE NOTES PERSONNAGES ====== */
+.notebook-page {
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent 0 46px, rgba(190,90,70,.35) 46px 48px, transparent 48px),
+    repeating-linear-gradient(#f3e7cf 0 30px, #e7d7b8 30px 31px);
+  color: #3a2a1a;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 4px 0 12px rgba(120,80,40,.25);
+  padding: 1.6rem 1.4rem 2rem 3.6rem;
+  margin: 2rem 0;
+}
+.note-title {
+  font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+  color: #6d3418; font-size: 1.7rem; margin-bottom: 0.1rem;
+  transform: rotate(-0.6deg);
+}
+.note-sub {
+  font-family: "Segoe Script", "Bradley Hand", cursive;
+  color: #8a6a45; margin-bottom: 1.2rem; transform: rotate(-0.4deg);
+}
+.note-hand {
+  font-family: "Segoe Script", "Bradley Hand", cursive;
+  color: #7a3b1e; font-size: 1.05rem; margin: 1.3rem 0 0.6rem;
+  transform: rotate(-0.8deg);
+}
+.note-row {
+  display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start;
+}
+.note-row .flip-card {
+  width: 200px; max-width: 42vw; position: relative;
+  box-shadow: 0 6px 16px rgba(60,35,10,.35);
+}
+.note-row .flip-card:nth-child(odd) { transform: rotate(-1.6deg); }
+.note-row .flip-card:nth-child(even) { transform: rotate(1.3deg) translateY(6px); }
+.note-row .flip-card:nth-child(3n) { transform: rotate(0.7deg) translateY(-4px); }
+.note-row .flip-card::before {
+  content: ""; position: absolute; top: -12px; left: 50%; z-index: 3;
+  width: 74px; height: 22px; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(240,220,170,.75);
+  border-left: 1px dashed rgba(150,110,60,.5);
+  border-right: 1px dashed rgba(150,110,60,.5);
+}
+@media (max-width: 560px) {
+  .notebook-page { padding-left: 2.2rem; }
+  .note-row .flip-card { width: 145px; }
+}
