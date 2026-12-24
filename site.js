@@ -328,162 +328,246 @@
     }
   }
 
-  // ===== QUIZ ARBRE À 5 ÉTAGES =====
-  var treeData = {
-    start: {
-      question: 'Quand tu arrives dans un groupe en crise, on te reproche souvent de :',
-      options: [
-        { label: 'Prendre trop vite le commandement.', next: 'commandement' },
-        { label: 'Vouloir apaiser tout le monde avant d’agir.', next: 'apaiser' },
-        { label: 'Observer longtemps sans parler.', next: 'observer' },
-        { label: 'Questionner les règles et les décisions.', next: 'questionner' },
-        { label: 'Bidouiller des solutions sans attendre l’accord de tous.', next: 'bidouiller' }
-      ]
+  // ===== QUIZ DE VOCATION =====
+  var quizPeuples = {
+    elfe: {
+      nom: 'Elfe',
+      vocation: 'Forces armées de la Stare',
+      texte: 'Tu tiens la ligne et tu protèges les autres en première ligne. Loyal·e et déterminé·e, tu refuses pourtant d’obéir les yeux fermés quand quelque chose sonne faux.',
+      forces: 'Courage, endurance, sens du devoir',
+      vigilance: 'Ne pas porter toutes les batailles tout·e seul·e',
+      personnage: 'Cydia',
+      lieu: 'Le village elfique',
+      lieuHref: 'univers.html#village-elfique'
     },
-    commandement: {
-      question: 'On te confie une mission dangereuse. Ta priorité absolue, c’est :',
-      options: [
-        { label: 'Tenir la ligne, quoi qu’il en coûte.', next: 'elfe_chemin' },
-        { label: 'Éviter les pertes dans ton équipe, même si la mission échoue.', next: 'fee_chemin' }
-      ]
+    fee: {
+      nom: 'Fée',
+      vocation: 'Guérisseuses et guérisseurs de la Stare',
+      texte: 'Tu sais que tout combat laisse des cicatrices. Ton énergie va à réparer, apaiser et recoudre ce qui peut encore l’être, avec une douceur qui n’a rien de fragile.',
+      forces: 'Compassion, patience, présence rassurante',
+      vigilance: 'Penser aussi à te soigner toi-même',
+      personnage: 'Les fées du Land',
+      lieu: 'Le Land des Fées',
+      lieuHref: 'univers.html#land-fees'
     },
-    apaiser: {
-      question: 'Quel genre de « réparation » te parle le plus ?',
-      options: [
-        { label: 'Panser des blessures physiques.', next: 'fee_chemin' },
-        { label: 'Apaiser les traumatismes, les cauchemars, les regrets.', next: 'mage_chemin' }
-      ]
+    mage: {
+      nom: 'Mage',
+      vocation: 'Religieux et gardiens des dons',
+      texte: 'Tu observes avant de juger, tu gardes les secrets le temps de comprendre, et tu sais que les souvenirs et les histoires peuvent sauver l’avenir.',
+      forces: 'Sagesse, écoute, mémoire, calme',
+      vigilance: 'Ne pas rester spectateur·rice trop longtemps',
+      personnage: 'Abjen',
+      lieu: 'La vallée des mages',
+      lieuHref: 'univers.html#vallee-mages'
     },
-    observer: {
-      question: 'Quand tu observes, tu le fais surtout pour :',
-      options: [
-        { label: 'Comprendre comment les choses fonctionnent concrètement.', next: 'humain_chemin' },
-        { label: 'Chercher des signes, des motifs, des prophéties cachées.', next: 'mage_chemin' }
-      ]
+    gobelin: {
+      nom: 'Gobelin',
+      vocation: 'Distribution des ressources',
+      texte: 'Tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout. Sans toi, rien n’arriverait à temps, ni au bon endroit.',
+      forces: 'Organisation, prévoyance, sens du collectif',
+      vigilance: 'Laisser une place à l’imprévu et au plaisir',
+      personnage: 'Les gobelins de la gare de ravitaillement',
+      lieu: 'La gare de ravitaillement des Gobelins',
+      lieuHref: 'univers.html#gare-gobelins'
     },
-    questionner: {
-      question: 'Face à une injustice flagrante, tu te vois plutôt :',
-      options: [
-        { label: 'Organiser un mouvement sur le long terme.', next: 'gnome_chemin' },
-        { label: 'Mettre un coup de pied dans la fourmilière maintenant.', next: 'elfe_chemin' }
-      ]
-    },
-    bidouiller: {
-      question: 'Tu as quelques heures et du matériel limité. Tu fabriques :',
-      options: [
-        { label: 'Un système pour mieux distribuer les ressources.', next: 'gnome_chemin' },
-        { label: 'Un gadget qui simplifie la vie de tout le monde.', next: 'humain_chemin' }
-      ]
-    },
-    elfe_chemin: {
-      question: 'Qu’est-ce qui te fait le plus peur ?',
-      options: [
-        { label: 'Décevoir ceux qui comptent sur toi en première ligne.', next: 'elfe_fin' },
-        { label: 'Être forcé·e de frapper des innocents.', next: 'fee_fin' }
-      ]
-    },
-    fee_chemin: {
-      question: 'Tu préfères soigner :',
-      options: [
-        { label: 'Les corps : fractures, brûlures, épuisement.', next: 'fee_fin' },
-        { label: 'Les liens : trahisons, colères, pertes.', next: 'mage_fin' }
-      ]
-    },
-    mage_chemin: {
-      question: 'Si tu découvrais un énorme secret sur la Stare, tu :',
-      options: [
-        { label: 'Le gardes, le temps de tout comprendre.', next: 'mage_fin' },
-        { label: 'Le partages avec un petit cercle de personnes clés.', next: 'gnome_fin' }
-      ]
-    },
-    gnome_chemin: {
-      question: 'On te donne les clés des réserves. Tu :',
-      options: [
-        { label: 'Optimises tout, même si certains râlent.', next: 'gnome_fin' },
-        { label: 'Crées des marges cachées pour les plus fragiles.', next: 'fee_fin' }
-      ]
-    },
-    humain_chemin: {
-      question: 'Ce qui te fait le plus vibrer, c’est :',
-      options: [
-        { label: 'Imaginer et construire des choses qui n’existent pas encore.', next: 'humain_fin' },
-        { label: 'Améliorer ce qui existe déjà pour le rendre plus juste.', next: 'gnome_fin' }
-      ]
-    },
-    elfe_fin: {
-      result: {
-        peuple: 'ELFE',
-        texte: 'Tu ressembles aux elfes de la Stare : tu tiens la ligne, tu protèges les autres en première ligne, et tu refuses d’obéir les yeux fermés quand quelque chose sonne faux.'
-      }
-    },
-    fee_fin: {
-      result: {
-        peuple: 'FÉE',
-        texte: 'Tu te rapproches des fées : tu sais que tout combat laisse des cicatrices, et tu consacres ton énergie à réparer, apaiser, recoudre ce qui peut encore l’être.'
-      }
-    },
-    mage_fin: {
-      result: {
-        peuple: 'MAGE',
-        texte: 'Tu partages beaucoup avec les mages : tu observes, tu gardes des secrets le temps de comprendre, et tu sais que les histoires du passé peuvent sauver l’avenir.'
-      }
-    },
-    gnome_fin: {
-      result: {
-        peuple: 'GNOME',
-        texte: 'Ton esprit ressemble à celui des gnomes : tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout.'
-      }
-    },
-    humain_fin: {
-      result: {
-        peuple: 'HUMAIN',
-        texte: 'Tu es proche des humains de la Stare : tu improvises, tu inventes, tu bidouilles des solutions et tu refuses qu’on t’enferme dans une seule façon de faire.'
-      }
+    humain: {
+      nom: 'Humain',
+      vocation: 'Inventeurs de la Stare',
+      texte: 'Tu improvises, tu inventes, tu bidouilles des solutions là où les autres voient des impasses. Aucun don ? Aucun problème : tu fabriques l’outil qu’il te faut.',
+      forces: 'Créativité, débrouillardise, curiosité',
+      vigilance: 'Terminer un projet avant d’en commencer trois',
+      personnage: 'Jussylia',
+      lieu: 'Le village des humains',
+      lieuHref: 'univers.html#village-humains'
     }
   };
+
+  var quizQuestions = [
+    {
+      question: 'Quand tu arrives dans un groupe en crise, on te reproche souvent de :',
+      options: [
+        { label: 'Prendre trop vite le commandement.', peuple: 'elfe' },
+        { label: 'Vouloir apaiser tout le monde avant d’agir.', peuple: 'fee' },
+        { label: 'Observer longtemps sans parler.', peuple: 'mage' },
+        { label: 'Vérifier ce qu’il reste comme ressources.', peuple: 'gobelin' },
+        { label: 'Bidouiller une solution sans attendre l’accord de tous.', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'Une journée libre sur la Stare, tu la passes :',
+      options: [
+        { label: 'À t’entraîner sous l’immense chêne.', peuple: 'elfe' },
+        { label: 'Dans le Land des Fées, au milieu des champignons géants.', peuple: 'fee' },
+        { label: 'Dans la vallée des mages, entre méditation et point d’eau.', peuple: 'mage' },
+        { label: 'À la gare de ravitaillement, à tout remettre en ordre.', peuple: 'gobelin' },
+        { label: 'Au marché des humains, à démonter des inventions.', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'On t’offre un objet de la Stare. Tu choisis :',
+      options: [
+        { label: 'Un casque aux couleurs de ton unité.', peuple: 'elfe' },
+        { label: 'Une pincée de poussière féerique dorée.', peuple: 'fee' },
+        { label: 'Un Tweet, le bâton qui écrit à distance.', peuple: 'mage' },
+        { label: 'Les clés des réserves de la Stare.', peuple: 'gobelin' },
+        { label: 'Des entendeurs pour tout entendre.', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'Un dragon approche du village. Ton premier réflexe :',
+      options: [
+        { label: 'Te placer en première ligne pour le ralentir.', peuple: 'elfe' },
+        { label: 'Préparer de quoi soigner les blessés.', peuple: 'fee' },
+        { label: 'Chercher à calmer sa colère.', peuple: 'mage' },
+        { label: 'Organiser l’évacuation et protéger les stocks.', peuple: 'gobelin' },
+        { label: 'Construire en vitesse une machine pour aider.', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'Si tu découvrais un énorme secret sur la Stare, tu :',
+      options: [
+        { label: 'Le remontes à tes supérieurs, en exigeant des réponses.', peuple: 'elfe' },
+        { label: 'Te demandes d’abord qui ce secret risque de blesser.', peuple: 'fee' },
+        { label: 'Le gardes le temps de tout comprendre.', peuple: 'mage' },
+        { label: 'Calcules ce que sa révélation changerait pour tous.', peuple: 'gobelin' },
+        { label: 'Trouves un moyen de le vérifier par toi-même.', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'Ce qui te fait le plus peur :',
+      options: [
+        { label: 'Décevoir ceux qui comptent sur toi.', peuple: 'elfe' },
+        { label: 'Ne pas pouvoir réparer ce qui a été brisé.', peuple: 'fee' },
+        { label: 'Oublier, ou voir les autres oublier.', peuple: 'mage' },
+        { label: 'Que tout le système s’effondre faute d’organisation.', peuple: 'gobelin' },
+        { label: 'Qu’on t’interdise d’essayer, d’inventer, de tenter.', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'Ta devise sur la Stare serait plutôt :',
+      options: [
+        { label: '« Soyez en paix », mais tiens la ligne.', peuple: 'elfe' },
+        { label: '« Tout ce qui peut être recousu doit l’être. »', peuple: 'fee' },
+        { label: '« Rappelle-toi. »', peuple: 'mage' },
+        { label: '« Chaque ressource à sa place, pour chacun. »', peuple: 'gobelin' },
+        { label: '« Si ça n’existe pas, on le fabrique. »', peuple: 'humain' }
+      ]
+    },
+    {
+      question: 'Dernière épreuve : il ne reste qu’une poignée de bonblions pour tout le groupe. Tu :',
+      options: [
+        { label: 'Les donnes aux plus jeunes, sans hésiter.', peuple: 'elfe' },
+        { label: 'Les partages pour que personne ne soit triste.', peuple: 'fee' },
+        { label: 'Savoure le tien lentement, en gardant le souvenir du goût.', peuple: 'mage' },
+        { label: 'Les répartis au bonblion près, équitablement.', peuple: 'gobelin' },
+        { label: 'Inventes une recette pour en fabriquer d’autres.', peuple: 'humain' }
+      ]
+    }
+  ];
 
   function initTreeQuiz() {
     var qEl = document.getElementById('treeQuestion');
     var oEl = document.getElementById('treeOptions');
     var rEl = document.getElementById('treeResult');
+    var progressEl = document.getElementById('quizProgress');
+    var barEl = document.getElementById('quizBar');
     if (!qEl || !oEl || !rEl) return;
 
-    function renderNode(key) {
-      var node = treeData[key];
-      if (!node) return;
-      rEl.textContent = '';
+    var answers = [];
 
-      if (node.result) {
-        qEl.textContent = 'Résultat :';
-        oEl.innerHTML = '';
-        var titre = document.createElement('strong');
-        titre.textContent = node.result.peuple + ' · ';
-        var span = document.createElement('span');
-        span.textContent = node.result.texte;
-        rEl.appendChild(titre);
-        rEl.appendChild(span);
+    function scores() {
+      var s = { elfe: 0, fee: 0, mage: 0, gobelin: 0, humain: 0 };
+      answers.forEach(function (peuple) { s[peuple] += 1; });
+      return s;
+    }
 
-        var restart = document.createElement('button');
-        restart.type = 'button';
-        restart.textContent = 'Recommencer le test';
-        restart.className = 'btn-ghost';
-        restart.style.marginTop = '0.8rem';
-        restart.addEventListener('click', function () { renderNode('start'); });
-        oEl.appendChild(restart);
-        return;
-      }
-
-      qEl.textContent = node.question;
+    function renderQuestion() {
+      var index = answers.length;
+      var item = quizQuestions[index];
+      rEl.innerHTML = '';
+      if (progressEl) progressEl.textContent = 'Question ' + (index + 1) + ' sur ' + quizQuestions.length;
+      if (barEl) barEl.style.width = Math.round((index / quizQuestions.length) * 100) + '%';
+      qEl.textContent = item.question;
       oEl.innerHTML = '';
-      node.options.forEach(function (opt) {
+      item.options.forEach(function (opt) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = opt.label;
-        btn.addEventListener('click', function () { renderNode(opt.next); });
+        btn.addEventListener('click', function () {
+          answers.push(opt.peuple);
+          if (answers.length >= quizQuestions.length) renderResult();
+          else renderQuestion();
+        });
         oEl.appendChild(btn);
       });
+      if (index > 0) {
+        var back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'quiz-back';
+        back.textContent = '← Question précédente';
+        back.addEventListener('click', function () {
+          answers.pop();
+          renderQuestion();
+        });
+        oEl.appendChild(back);
+      }
     }
 
-    renderNode('start');
+    function renderResult() {
+      var s = scores();
+      var ranking = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; });
+      var winner = quizPeuples[ranking[0]];
+      var second = quizPeuples[ranking[1]];
+      var percent = Math.round((s[ranking[0]] / quizQuestions.length) * 100);
+      if (progressEl) progressEl.textContent = 'Résultat';
+      if (barEl) barEl.style.width = '100%';
+      qEl.textContent = 'La Stare a tranché…';
+      oEl.innerHTML = '';
+      rEl.innerHTML =
+        '<div class="quiz-result-card">' +
+          '<p class="quiz-result-kicker">Ton peuple de vocation</p>' +
+          '<p class="quiz-result-people">' + winner.nom + '</p>' +
+          '<p class="quiz-result-vocation">' + winner.vocation + ' · affinité ' + percent + ' %</p>' +
+          '<p>' + winner.texte + '</p>' +
+          '<p><strong>Forces :</strong> ' + winner.forces + '<br>' +
+          '<strong>Point de vigilance :</strong> ' + winner.vigilance + '<br>' +
+          '<strong>Personnage proche de toi :</strong> ' + winner.personnage + '<br>' +
+          '<strong>Deuxième affinité :</strong> ' + second.nom + '</p>' +
+          '<p class="quiz-result-links">' +
+            '<a href="' + winner.lieuHref + '">Découvrir ' + winner.lieu.toLowerCase() + '</a> · ' +
+            '<a href="personnages.html">Rencontrer les personnages</a> · ' +
+            '<a href="univers.html">Explorer l’encyclopédie</a>' +
+          '</p>' +
+        '</div>';
+
+      var share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'btn-primary';
+      share.textContent = 'Partager mon résultat';
+      share.addEventListener('click', function () {
+        var text = 'Je suis ' + winner.nom + ' (' + winner.vocation + ') sur la Stare, l’univers d’Âmes ardentes d’Iyon Jue ! Et toi, de quel peuple fais-tu partie ?';
+        var url = window.location.href.split('#')[0];
+        if (navigator.share) {
+          navigator.share({ title: 'Test de vocation – Âmes ardentes', text: text, url: url }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text + ' ' + url).then(function () {
+            share.textContent = 'Résultat copié !';
+          });
+        }
+      });
+      oEl.appendChild(share);
+
+      var restart = document.createElement('button');
+      restart.type = 'button';
+      restart.className = 'btn-ghost';
+      restart.textContent = 'Recommencer le test';
+      restart.addEventListener('click', function () {
+        answers = [];
+        renderQuestion();
+      });
+      oEl.appendChild(restart);
+    }
+
+    renderQuestion();
   }
 })();

@@ -1110,3 +1110,22 @@ footer {
 .ency-voir a:hover { text-decoration: underline; }
 .ency-entry.ency-hidden, .ency-section.ency-hidden, .ency-grid.ency-hidden { display: none; }
 .ency-entry.ency-flash { outline: 2px solid var(--accent); }
+
+/* ====== QUIZ DE VOCATION ====== */
+.quiz-progress { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1rem; }
+.quiz-bar-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin: 0.4rem 0 0.6rem; }
+.quiz-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.35s ease; }
+.quiz-options .quiz-back { background: transparent; border-color: transparent; color: var(--muted); font-size: 0.8rem; }
+.quiz-result-card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  background: radial-gradient(circle at 0 0, rgba(255,160,90,0.18), transparent 60%), rgba(0,0,0,0.25);
+  text-align: center;
+}
+.quiz-result-kicker { color: var(--muted); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; }
+.quiz-result-people { font-family: var(--font-title); font-size: 2.4rem; color: var(--accent); margin: 0.2rem 0; }
+.quiz-result-vocation { color: var(--muted); margin-bottom: 0.8rem; }
+.quiz-result-card p { line-height: 1.55; }
+.quiz-result-links { margin-top: 0.9rem; font-size: 0.88rem; }
+.quiz-result-links a { color: var(--accent-2); }

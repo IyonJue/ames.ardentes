@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>Âmes ardentes – Voc &amp; quiz</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261224b">
   <link rel="icon" type="image/svg+xml" href="nav-logo-mark.svg">
 </head>
 <body>
@@ -31,18 +31,28 @@
       <div class="quiz" id="treeQuiz">
         <h3>De quel peuple fais-tu partie ?</h3>
         <p id="quizIntro">
-          Réponds aux questions, étage après étage. Au bout du chemin, la Stare te soufflera vers un peuple.
+          Huit questions, cinq peuples, une vocation. Réponds spontanément : au bout du chemin,
+          la Stare te dira si tu es elfe, fée, mage, gobelin ou humain.
         </p>
+        <p class="quiz-progress" id="quizProgress"></p>
+        <div class="quiz-bar-track"><div class="quiz-bar" id="quizBar"></div></div>
 
-        <div class="quiz-question" id="treeQuestion">Quand tu arrives dans un groupe en crise, on te reproche souvent de :</div>
-        <div class="quiz-options" id="treeOptions"><button>Prendre trop vite le commandement.</button><button>Vouloir apaiser tout le monde avant d'agir.</button><button>Observer longtemps sans parler.</button><button>Questionner les règles et les décisions.</button><button>Bidouiller des solutions sans attendre l’accord de tous.</button></div>
+        <div class="quiz-question" id="treeQuestion"></div>
+        <div class="quiz-options" id="treeOptions"></div>
         <div class="quiz-result" id="treeResult"></div>
       </div>
+
+      <div class="hr-fantasy"></div>
+      <h3>Le vocabulaire de la Stare</h3>
+      <p>
+        Cycles d'hibernation, Lunes, uizor, bonblions, Tweet… Tous les mots de l'univers sont définis
+        dans le <a href="univers.html#lexique">lexique de l'encyclopédie de la Stare</a>.
+      </p>
     </section>
   </main>
 
   <footer>
     © 2025–2026 – Iyon Jue · Âmes ardentes. Tous droits réservés.
   </footer>
-  <script src="site.js?v=20261224"></script>
+  <script src="site.js?v=20261224c"></script>
 </body></html>
