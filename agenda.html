@@ -1,83 +1,78 @@
 <!DOCTYPE html>
-<!-- saved from url=(0055)agenda.html -->
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
   <title>Agenda – Âmes ardentes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="nav">
-      <div class="nav-logo" onclick="window.scrollTo({top:0, behavior:&#39;smooth&#39;})">
+      <div class="nav-logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
         <div class="nav-logo-mark"><img src="./nav-logo-mark.png" alt="logo"></div>
         <div class="nav-logo-text">Âmes ardentes </div>
       </div>
       <button class="nav-menu-toggle" type="button" id="menuToggle">Menu</button>
       <nav>
-  	<a href="index.html">Accueil</a>
-  	<a href="univers.html">Univers</a>
-  	<a href="personnages.html">Personnages</a>
-  	<a href="voc-quiz.html">Voc &amp; quiz</a>
-  	<a href="https://ames-ardentes.myshopify.com/">Merch officiel</a>
-  	<a href="agenda.html"class="nav-cta">Agenda événements</a><a href="fanblog.html">Fanblog</a><a href="contact.html">Contact</a>
-
+        <a href="index.html">Accueil</a>
+        <a href="univers.html">Univers</a>
+        <a href="personnages.html">Personnages</a>
+        <a href="voc-quiz.html">Voc &amp; quiz</a>
+        <a href="https://www.amazon.fr/dp/B0GH77N2F1" target="_blank" rel="noopener noreferrer">Commander le livre</a>
+        <a href="agenda.html" class="nav-cta">Agenda événements</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-
 <main>
   <section>
     <h2 class="section-title-frame">Agenda événements</h2>
-    <p>Renseigne ici toutes les dédicaces, salons et rencontres à venir.</p>
+    <p>Retrouve ici les dédicaces, salons et rencontres à venir autour d’<em>Âmes ardentes</em>.</p>
 
     <div class="panel-merch">
-      <section>
-  <h2 class="section-title-frame">Agenda événements</h2>
-  <div id="calendar" class="calendar">
-    <div class="calendar-header">
-      <button id="prevMonth" class="btn-ghost">◀</button>
-      <div id="calendarMonthYear"></div>
-      <button id="nextMonth" class="btn-ghost">▶</button>
+      <h3>Dédicace à la Librairie Privat</h3>
+      <p><strong>Samedi 20 février 2027</strong> – Librairie Privat, 14 rue des Arts, 31000 Toulouse.</p>
+      <p>Rencontre, échanges et signatures autour du Tome I, <em>La Braise de l’insoumission</em>. Horaires à confirmer.</p>
     </div>
 
-    <div class="calendar-grid">
-      <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div>
-      <div class="dow">Jeu</div><div class="dow">Ven</div><div class="dow">Sam</div><div class="dow">Dim</div>
-      <!-- les cases jours seront générées en JS -->
-    </div>
-  </div>
+    <div class="panel-merch" style="margin-top:1.5rem;">
+      <div id="calendar" class="calendar">
+        <div class="calendar-header">
+          <button id="prevMonth" class="btn-ghost">◀</button>
+          <div id="calendarMonthYear"></div>
+          <button id="nextMonth" class="btn-ghost">▶</button>
+        </div>
 
-  <!-- Détail événement -->
-  <div id="eventDetail" class="event-detail panel-merch" style="margin-top:1.5rem; display:none;">
-    <h3 id="eventTitle"></h3>
-    <p id="eventMeta"></p>
-    <p id="eventDescription"></p>
-    <a id="eventGoogleLink" class="btn-primary" target="_blank" rel="noopener">
-      Ajouter à Google Agenda
-    </a>
-  </div>
+        <div class="calendar-grid">
+          <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div>
+          <div class="dow">Jeu</div><div class="dow">Ven</div><div class="dow">Sam</div><div class="dow">Dim</div>
+          <!-- les cases jours seront générées en JS -->
+        </div>
+      </div>
 
-  <!-- Données événements (tu édites ici) -->
-  <ul id="eventsData" style="display:none;">
-    <li class="event-item" data-date="2025-12-20" data-time="14:00" data-end="16:00" data-city="Toulouse" data-title="Dédicace librairie Ombres Blanches" data-description="Rencontre, échanges et signatures autour d’Âmes ardentes.">
-    </li>
+      <!-- Détail événement -->
+      <div id="eventDetail" class="event-detail panel-merch" style="margin-top:1.5rem; display:none;">
+        <h3 id="eventTitle"></h3>
+        <p id="eventMeta"></p>
+        <p id="eventDescription"></p>
+        <a id="eventGoogleLink" class="btn-primary" target="_blank" rel="noopener">
+          Ajouter à Google Agenda
+        </a>
+      </div>
 
-    <li class="event-item" data-date="2026-01-15" data-time="10:00" data-end="18:00" data-city="Paris" data-title="Salon du livre imaginaire" data-description="Présence sur le stand, table ronde et dédicaces.">
-    </li>
-  </ul>
-</section>
-
-      
+      <!-- Données événements -->
+      <ul id="eventsData" style="display:none;">
+        <li class="event-item" data-date="2027-02-20" data-city="Toulouse" data-title="Dédicace à la Librairie Privat" data-description="Rencontre, échanges et signatures autour d’Âmes ardentes, Tome I. Librairie Privat, 14 rue des Arts, 31000 Toulouse. Horaires à confirmer.">
+          <strong>Dédicace à la Librairie Privat</strong>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer>
-  © Âmes ardentes – Agenda des événements
+  © 2025–2026 – Iyon Jue · Âmes ardentes. Tous droits réservés.
 </footer>
 
 <script src="site.js"></script>
-
-
 </body></html>
