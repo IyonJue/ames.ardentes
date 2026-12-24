@@ -10,7 +10,62 @@
     initMonthlyCalendar();
     loadNextEvent();
     initTreeQuiz();
+    initEncyclopedia();
   });
+
+  // ===== ENCYCLOPÉDIE DE LA STARE =====
+  function initEncyclopedia() {
+    var search = document.getElementById('encySearch');
+    var randomBtn = document.getElementById('encyRandom');
+    var count = document.getElementById('encyCount');
+    var entries = Array.prototype.slice.call(document.querySelectorAll('.ency-entry'));
+    if (!entries.length) return;
+
+    function normalize(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    if (search) {
+      search.addEventListener('input', function () {
+        var query = normalize(search.value.trim());
+        var visible = 0;
+        entries.forEach(function (entry) {
+          var match = !query || normalize(entry.textContent).indexOf(query) !== -1;
+          entry.classList.toggle('ency-hidden', !match);
+          if (match) visible += 1;
+        });
+        document.querySelectorAll('.ency-grid').forEach(function (grid) {
+          var anyVisible = grid.querySelector('.ency-entry:not(.ency-hidden)');
+          grid.classList.toggle('ency-hidden', !anyVisible);
+          var title = grid.previousElementSibling;
+          if (title && title.classList.contains('ency-section')) {
+            title.classList.toggle('ency-hidden', !anyVisible);
+          }
+        });
+        if (count) {
+          count.textContent = query
+            ? visible + (visible > 1 ? ' entrées trouvées' : ' entrée trouvée')
+            : '';
+        }
+      });
+    }
+
+    if (randomBtn) {
+      randomBtn.addEventListener('click', function () {
+        var visibleEntries = entries.filter(function (entry) {
+          return !entry.classList.contains('ency-hidden');
+        });
+        if (!visibleEntries.length) return;
+        var entry = visibleEntries[Math.floor(Math.random() * visibleEntries.length)];
+        entries.forEach(function (e) { e.classList.remove('ency-flash'); });
+        entry.classList.add('ency-flash');
+        entry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + entry.id);
+        }
+      });
+    }
+  }
 
   // ===== MENU MOBILE =====
   function initMobileMenu() {

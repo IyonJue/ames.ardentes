@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>Âmes ardentes – Univers de la Stare</title>
+  <title>Âmes ardentes – Encyclopédie de la Stare</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Site officiel de l’univers d’Âmes ardentes : la Stare, ses peuples, ses personnages et les bonus.">
+  <meta name="description" content="Encyclopédie officielle de la Stare, l'univers d'Âmes ardentes : peuples, lieux, créatures, dons, cycles et lexique. Sans spoilers.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="nav-logo-mark.svg">
 </head>
@@ -28,71 +28,453 @@
 
   <main>
     <section id="univers" class="theme-humains">
-      <h2><span class="section-title-frame">Univers de la Stare</span></h2>
+      <h2><span class="section-title-frame">Encyclopédie de la Stare</span></h2>
       <p>
-        La Stare est une île-monde isolée par des frontières qu’aucun habitant n’a jamais franchies. Les vocations y
-        sont strictement réparties : un peuple pour combattre, un pour soigner, un pour gérer les ressources, un pour
-        garder les secrets et un pour inventer. Sous cette organisation rigide se cachent pourtant des massacres,
-        des phénix renaissants et des vérités soigneusement étouffées.
+        Bienvenue dans l'encyclopédie officielle d'<em>Âmes ardentes</em> : 75 entrées pour explorer la Stare,
+        ses peuples, ses lieux, ses créatures et ses secrets… sans spoilers. Cherche un mot, ou laisse-toi
+        porter d'une entrée à l'autre, jusqu'à t'y perdre.
       </p>
 
-      <div class="grid">
-        <figure class="card card-tilt">
-          <h3>Carte de la Stare</h3>
-          <img src="carte-stare.jpg" alt="Carte de la Stare">
-          <p>
-            Une vue d’ensemble de l’île, de ses frontières et des zones réservées à chaque vocation. Idéale pour suivre
-            les déplacements des personnages au fil du roman.
-          </p>
-        </figure>
+      <div class="ency-tools">
+        <input type="search" id="encySearch" placeholder="Chercher dans l'encyclopédie… (dragon, bonblions, cycles…)" aria-label="Chercher dans l'encyclopédie">
+        <button type="button" id="encyRandom" class="btn-ghost">Une entrée au hasard</button>
+      </div>
+      <p class="ency-count" id="encyCount" aria-live="polite"></p>
 
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="elfes">Elfes</button>
-          <button class="tab-btn" data-tab="fees">Fées</button>
-          <button class="tab-btn" data-tab="gnomes">Gnomes</button>
-          <button class="tab-btn" data-tab="mages">Mages</button>
-          <button class="tab-btn" data-tab="humains">Humains</button>
-        </div>
+      <nav class="ency-sommaire" aria-label="Sommaire de l'encyclopédie">
+        <a class="ency-pill" href="#stare">La Stare, l&#x27;île-monde</a>
+        <a class="ency-pill" href="#lieux">Les lieux de la Stare</a>
+        <a class="ency-pill" href="#peuples">Les peuples et leurs vocations</a>
+        <a class="ency-pill" href="#temps">Le temps et les cycles</a>
+        <a class="ency-pill" href="#pouvoirs">Pouvoirs et dons</a>
+        <a class="ency-pill" href="#creatures">Les créatures</a>
+        <a class="ency-pill" href="#institutions">Institutions et pouvoir</a>
+        <a class="ency-pill" href="#quotidien">Vie quotidienne et culture</a>
+        <a class="ency-pill" href="#lexique">Lexique de la Stare</a>
+        <a class="ency-pill" href="#figures">Figures de la Stare</a>
+      </nav>
 
-        <div id="tab-elfes" class="tab-panel active">
-          <p>
-            Les elfes forment la force armée officielle de la Stare. Entraînés dès l’enfance, ils apprennent à obéir
-            aux ordres du Conseil et à tenir la ligne quoi qu’il en coûte. Les missions qu’on leur confie les placent
-            souvent face à des civils, et certains – comme Cydia – commencent à douter du bien-fondé de cette obéissance
-            aveugle.
-          </p>
-        </div>
-        <div id="tab-fees" class="tab-panel">
-          <p>
-            Les fées sont les guérisseuses du monde : elles recousent les chairs, apaisent les traumatismes et prennent
-            en charge ceux que les décisions politiques brisent. Même lorsqu’elles réparent les dégâts causés par
-            l’armée, on attend d’elles qu’elles se taisent. Leur magie a un prix, et leurs doutes aussi.
-          </p>
-        </div>
-        <div id="tab-gnomes" class="tab-panel">
-          <p>
-            Les gnomes administrent les ressources, les stocks et les infrastructures. Une ancienne guerre les a laissés
-            avec la réputation de vouloir tout contrôler, et certaines légendes les accusent d’avoir tenté de soumettre
-            les autres peuples par la violence. Depuis, ils jonglent entre culpabilité héritée et besoin de stabilité.
-          </p>
-        </div>
-        <div id="tab-mages" class="tab-panel">
-          <p>
-            Les mages sont les gardiens des rites, des prophéties et de la mémoire. Ils recueillent les enfants marqués
-            par la magie, comme Licya, et entretiennent une relation particulière avec les phénix de la Stare. Ils
-            savent des choses que le reste du monde ignore – notamment sur la véritable nature de l’« auteur ».
-          </p>
-        </div>
-        <div id="tab-humains" class="tab-panel">
-          <p>
-            Les humains n’ont pas la puissance magique brute des autres peuples, mais compensent par leur ingéniosité.
-            Ils conçoivent prothèses, artefacts et systèmes qui soutiennent le quotidien. Leur créativité peut autant
-            servir le contrôle du Conseil que nourrir les révoltes en secret.
-          </p>
-        </div>
+      <figure class="card card-tilt ency-map">
+        <h3>Carte de la Stare</h3>
+        <img src="carte-stare.jpg" alt="Carte de la Stare">
+        <p>
+          Territoire Elfique au centre, Vallée des Mages à l'ouest, Land des Fées au sud-ouest,
+          Village des Humains au sud-est, Empire des Sirènes au nord-est… Idéale pour suivre
+          les déplacements des personnages au fil du roman.
+        </p>
+      </figure>
+
+      <h3 class="ency-section" id="stare">La Stare, l&#x27;île-monde</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="la-stare">
+          <h3>La Stare</h3>
+          <p>Immense île où se déroule <em>Âmes ardentes</em>. Personne n'a jamais réussi à en passer les frontières : au-delà s'étendent des terres inconnues, dont aucun visiteur n'est jamais venu. On l'appelle aussi les « terres connues ». Elfes, fées, mages, humains, gobelins, dragons, sirènes, lutins et métamorphes y partagent un monde marqué par la magie, les inventions et les conflits anciens.</p>
+          <p class="ency-voir">Voir aussi : <a href="#vocations">Le principe des vocations</a> · <a href="#territoires">Des territoires par peuple</a> · <a href="#uizor">L&#x27;uizor, langue de la Stare</a></p>
+        </article>
+        <article class="ency-entry" id="territoires">
+          <h3>Des territoires par peuple</h3>
+          <p>Chaque peuple occupe son propre territoire et construit son abri selon ses conditions de vie et ses habitudes. La carte de la Stare montre ces zones séparées, parfois entourées de palissades ou d'une voie ferrée : Territoire Elfique au centre, Vallée des Mages à l'ouest, Land des Fées au sud-ouest, Village des Humains au sud-est, Empire des Sirènes au nord-est, au bord de la mer.</p>
+          <p class="ency-voir">Voir aussi : <a href="#village-elfique">Le village elfique</a> · <a href="#vallee-mages">La vallée des mages</a> · <a href="#village-humains">Le village des humains</a> · <a href="#empire-sirenes">L&#x27;Empire des Sirènes</a></p>
+        </article>
+        <article class="ency-entry" id="saisons">
+          <h3>Climat et saisons</h3>
+          <p>Quatre saisons rythment la Stare : le printemps, aux conditions les plus praticables ; l'été, des nuits à la belle étoile ; l'automne, des feuilles de toutes les couleurs ; l'hiver, saison des neiges au froid mordant, pendant laquelle les fées se font rares. On parle aussi des « jours de pluie » comme d'une saison à part.</p>
+          <p class="ency-voir">Voir aussi : <a href="#fees">Les fées</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a></p>
+        </article>
+        <article class="ency-entry" id="royaume-elles">
+          <h3>Le royaume d&#x27;Elles</h3>
+          <p>Le Territoire Elfique est rattaché au royaume d'Elles, dont les dirigeants peuvent accorder des exceptions aux règles coutumières en reconnaissance des services rendus.</p>
+          <p class="ency-voir">Voir aussi : <a href="#village-elfique">Le village elfique</a> · <a href="#armee-elfique">L&#x27;armée elfique</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="lieux">Les lieux de la Stare</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="village-elfique">
+          <h3>Le village elfique</h3>
+          <p>Constructions en argile blanche en forme de dômes : la lumière du soleil s'y reflète et donne au village une allure de montagnes enneigées. On y trouve une grande rue principale avec boutiques, une école, un cimetière, la confiserie « Rime », le centre de formation et la base militaire. Les habitants y vivent et grandissent ensemble, et se connaissent tous.</p>
+          <p class="ency-voir">Voir aussi : <a href="#base-elfique">La base, quartier général elfique</a> · <a href="#centre-formation">Le centre de formation</a> · <a href="#confiserie-rime">La confiserie « Rime »</a> · <a href="#immense-chene">L&#x27;immense chêne</a></p>
+        </article>
+        <article class="ency-entry" id="immense-chene">
+          <h3>L&#x27;immense chêne</h3>
+          <p>Arbre gigantesque au point culminant d'une colline du Territoire Elfique, visible dit-on de n'importe où sur le territoire. Il sert de repère et de terrain d'entraînement. Non loin, une forêt elfique est traversée par un ruisseau où l'on remplit sa gourde pendant les entraînements, entre des arbres vieux de centaines de cycles.</p>
+          <p class="ency-voir">Voir aussi : <a href="#village-elfique">Le village elfique</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a></p>
+        </article>
+        <article class="ency-entry" id="base-elfique">
+          <h3>La base, quartier général elfique</h3>
+          <p>Immense façade recouverte d'un mélange sculpté de plâtre et d'argile, portes monumentales, salle de conférence avec un grand tableau des grades et des sections, cour centrale pour les briefings de missions importantes. C'est un lieu en activité permanente, jour et nuit. Sur la carte, on la trouve sous le nom de « Quartier du Général », au sud du Territoire Elfique.</p>
+          <p class="ency-voir">Voir aussi : <a href="#armee-elfique">L&#x27;armée elfique</a> · <a href="#centre-formation">Le centre de formation</a> · <a href="#salut-elfique">« Soyez en paix »</a></p>
+        </article>
+        <article class="ency-entry" id="centre-formation">
+          <h3>Le centre de formation</h3>
+          <p>Là où les jeunes elfes sont formés, en théorie et à l'entraînement, avant d'entrer dans l'armée. Sur la carte, c'est le grand bâtiment ovale au nord du Territoire Elfique. Le parcours y dure plusieurs cycles, ponctué de trois passages obligatoires à la base.</p>
+          <p class="ency-voir">Voir aussi : <a href="#parcours-soldat">Le parcours du soldat elfe</a> · <a href="#base-elfique">La base, quartier général elfique</a></p>
+        </article>
+        <article class="ency-entry" id="decheterie">
+          <h3>La déchèterie et le quartier mal famé</h3>
+          <p>Zone du Territoire Elfique incluse dans les patrouilles de sécurité : quartier pauvre et négligé, bâtiments délabrés quasi réduits à de simples toits peu étanches, habitants exclus ou rejetés de la société elfique. Règle tacite : ne pas en parler aux autres créatures. Sur la carte, la Décheterie jouxte le Cimetière.</p>
+          <p class="ency-voir">Voir aussi : <a href="#village-elfique">Le village elfique</a> · <a href="#sections">Régiments et sections</a></p>
+        </article>
+        <article class="ency-entry" id="confiserie-rime">
+          <h3>La confiserie « Rime »</h3>
+          <p>Boutique de la grande rue du village elfique où l'on achète des bonblions. Mieux vaut ne pas arriver trop tard : ils peuvent être épuisés.</p>
+          <p class="ency-voir">Voir aussi : <a href="#bonblions">Les bonblions</a> · <a href="#village-elfique">Le village elfique</a></p>
+        </article>
+        <article class="ency-entry" id="vallee-mages">
+          <h3>La vallée des mages</h3>
+          <p>Immense vallée entourée de montagnes et de ravins, où nature et occupation se mêlent étrangement bien. On y vit en huttes ; un point d'eau y reflète le ciel, et une forêt borde les habitations. Sur la carte, elle se trouve à l'ouest, près de la Réserve Naturelle et du Refuge.</p>
+          <p class="ency-voir">Voir aussi : <a href="#mages">Les mages</a> · <a href="#religion-mages">La religion des mages</a> · <a href="#grand-mere">Grand-mère</a></p>
+        </article>
+        <article class="ency-entry" id="village-humains">
+          <h3>Le village des humains</h3>
+          <p>Ruelles étroites, marché où chacun vend des inventions étranges, bruit de fond constant des mécanismes qui constituent la ville. Un automate d'accueil interroge les visiteurs à l'entrée du territoire et les accompagne jusqu'aux portes. C'est un lieu plus dynamique que le village elfique, où « chacun pouvait être ce qu'il voulait ». Sur la carte, au sud-est, près du Désert.</p>
+          <p class="ency-voir">Voir aussi : <a href="#humains">Les humains</a> · <a href="#inventions">Les inventions humaines</a> · <a href="#val">Val, le robot de Jussylia</a></p>
+        </article>
+        <article class="ency-entry" id="empire-sirenes">
+          <h3>L&#x27;Empire des Sirènes</h3>
+          <p>Au nord-est de la Stare, au bord de la mer, s'étend l'Empire des Sirènes. Le Tome I ne fait que l'effleurer : c'est l'un des grands mystères de la carte.</p>
+          <p class="ency-voir">Voir aussi : <a href="#sirenes">Les sirènes</a> · <a href="#territoires">Des territoires par peuple</a></p>
+        </article>
+        <article class="ency-entry" id="massif-trolls">
+          <h3>Le Massif des Trolls</h3>
+          <p>Chaîne de montagnes au nord de la Stare, percée d'une grotte. Les trolls eux-mêmes restent, pour l'instant, une présence lointaine.</p>
+          <p class="ency-voir">Voir aussi : <a href="#trolls">Les trolls</a> · <a href="#territoires">Des territoires par peuple</a></p>
+        </article>
+        <article class="ency-entry" id="land-fees">
+          <h3>Le Land des Fées</h3>
+          <p>Au sud-ouest de la Stare, le pays des fées est dessiné sur la carte comme une forêt de champignons géants. « Land » désigne le territoire d'un peuple.</p>
+          <p class="ency-voir">Voir aussi : <a href="#fees">Les fées</a> · <a href="#territoires">Des territoires par peuple</a></p>
+        </article>
+        <article class="ency-entry" id="foret-lutins">
+          <h3>La Forêt des Lutins</h3>
+          <p>Forêt au sud du Territoire Elfique. Les lutins, eux, assurent souvent des spectacles de rue dans le village elfique.</p>
+          <p class="ency-voir">Voir aussi : <a href="#lutins">Les lutins</a> · <a href="#village-elfique">Le village elfique</a></p>
+        </article>
+        <article class="ency-entry" id="gare-gobelins">
+          <h3>La gare de ravitaillement des Gobelins</h3>
+          <p>À l'est du Territoire Elfique, sur la voie ferrée qui l'entoure en boucle et franchit la rivière par des ponts. C'est là que transitent les ressources distribuées par les gobelins.</p>
+          <p class="ency-voir">Voir aussi : <a href="#gobelins">Les gobelins</a> · <a href="#vocations">Le principe des vocations</a></p>
+        </article>
+        <article class="ency-entry" id="autres-lieux-carte">
+          <h3>Camp, Refuge, Cabane, Désert…</h3>
+          <p>La carte de la Stare regorge de lieux à explorer : un Camp de tentes au nord-est, une Réserve Naturelle, un Refuge et une Cabane à l'ouest autour de la Vallée des Mages, un Désert au sud-est au-delà du Village des Humains, et le Cimetière du Territoire Elfique, près de la Décheterie.</p>
+          <p class="ency-voir">Voir aussi : <a href="#territoires">Des territoires par peuple</a> · <a href="#vallee-mages">La vallée des mages</a></p>
+        </article>
+        <article class="ency-entry" id="terre-titans">
+          <h3>La terre des Titans</h3>
+          <p>Lieu lointain et légendaire, mentionné dans le livre que l'on lit à Licya : les gnomes s'y seraient retirés après avoir abandonné les armes. Les Titans, eux, n'apparaissent que dans les récits anciens.</p>
+          <p class="ency-voir">Voir aussi : <a href="#titans">Les titans</a> · <a href="#gnomes">Les « gnomes »</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="peuples">Les peuples et leurs vocations</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="vocations">
+          <h3>Le principe des vocations</h3>
+          <p>Certaines créatures se sont accordées, il y a longtemps, pour prendre chacune un rôle précis au service de l'ensemble : les elfes sont les forces armées, les fées guérissent, les humains inventent, les gobelins distribuent les ressources et les mages sont les religieux. Aucun peuple ne peut survivre seul : tout le système tient à cet équilibre.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes">Les elfes</a> · <a href="#fees">Les fées</a> · <a href="#humains">Les humains</a> · <a href="#gobelins">Les gobelins</a> · <a href="#mages">Les mages</a></p>
+        </article>
+        <article class="ency-entry" id="elfes">
+          <h3>Les elfes</h3>
+          <p>Force armée officielle et unique de la Stare, « gardiens de la paix et du bon ordre ». Vitesse et endurance hors normes : un trajet de trois jours pour le plus rapide des êtres vivants leur prend vingt heures sans pause. Leur casque, dont la couleur indique l'unité, porte les décorations octroyées à la famille pour ses exploits ; l'arracher à quelqu'un est une humiliation sans précédent. La tenue grise signale un jeune encore en formation, et deux petites paillettes sur les pommettes trahissent un ancêtre fée dans l'arbre généalogique.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes-vitesse-force">Elfes de Vitesse et Elfes de Force</a> · <a href="#armee-elfique">L&#x27;armée elfique</a> · <a href="#salut-elfique">« Soyez en paix »</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="elfes-vitesse-force">
+          <h3>Elfes de Vitesse et Elfes de Force</h3>
+          <p>Deux groupes d'elfes se distinguent. Les Elfes de Vitesse ont les yeux fins et les pupilles acérées, comparables à celles d'un chat. Les Elfes de Force sont nettement plus musclés, même jeunes ; les pointes de leurs oreilles s'étendent horizontalement de part et d'autre de la tête, leurs yeux sont ronds et leurs pupilles rectangulaires, comme celles d'une chèvre. Ce sont parmi les créatures les plus résistantes de la Stare.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes">Les elfes</a> · <a href="#gnomes">Les « gnomes »</a> · <a href="#hibernation-force">L&#x27;hibernation des Elfes de Force</a></p>
+        </article>
+        <article class="ency-entry" id="gnomes">
+          <h3>Les « gnomes »</h3>
+          <p>« Gnomes » est le surnom méprisant que les Elfes de Vitesse donnent aux Elfes de Force. Chez eux, tous les prénoms peuvent être portés par un homme comme par une femme, et il existerait un langage secret des gnomes. Les livres d'histoire racontent autre chose : des êtres cupides et cruels, dont le chef de tribu aurait tenu une conférence de plusieurs lunes, sans boire ni manger, pour les convaincre d'abandonner les massacres…</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes-vitesse-force">Elfes de Vitesse et Elfes de Force</a> · <a href="#terre-titans">La terre des Titans</a> · <a href="#sections">Régiments et sections</a></p>
+        </article>
+        <article class="ency-entry" id="fees">
+          <h3>Les fées</h3>
+          <p>Guérisseuses de la Stare. Leur forme originelle n'est pas plus grande qu'une libellule : une petite forme scintillante au léger tintement, qui laisse derrière elle de la poussière féerique. Pour s'adresser à une autre espèce, elles prennent forme humaine, sinon leur voix est inaudible ; elles retroussent alors leurs ailes, devenues trop imposantes et faciles à abîmer. Une fée peut tout à fait être un vieil homme imposant : le mot n'est pas réservé aux femmes. Leur guérison, des filaments de lumière dorée serpentant depuis les paumes, peut remettre les os en place, refermer les blessures et ressouder un membre, mais jamais recréer ce qui a entièrement disparu.</p>
+          <p class="ency-voir">Voir aussi : <a href="#vocations">Le principe des vocations</a> · <a href="#land-fees">Le Land des Fées</a> · <a href="#dons">Les dons, en général</a></p>
+        </article>
+        <article class="ency-entry" id="humains">
+          <h3>Les humains</h3>
+          <p>Inventeurs de la Stare. Aucune capacité physique exceptionnelle ni don particulier, mais une débrouillardise redoutable grâce à leurs machines. Leur marché regorge d'inventions étranges, dont certaines sont l'aboutissement du travail de toute une vie. On y apprend auprès de maîtres, et des automates animent leurs territoires.</p>
+          <p class="ency-voir">Voir aussi : <a href="#inventions">Les inventions humaines</a> · <a href="#village-humains">Le village des humains</a> · <a href="#val">Val, le robot de Jussylia</a> · <a href="#entendeurs">Les entendeurs</a></p>
+        </article>
+        <article class="ency-entry" id="mages">
+          <h3>Les mages</h3>
+          <p>Religieux de la Stare, aussi appelés sorciers ou magiciens. Pas de hiérarchie réelle chez eux : une éducation surtout spirituelle, de l'autodiscipline, et chacun met ses dons à disposition de tous. Ceux qui refusent ces valeurs sont libres de rejoindre les humains. Peuple très calme, c'est la seule espèce à n'avoir jamais été impliquée dans une guerre. On y apprend notamment la méditation, l'irrigation des cultures et la monte de dragons. « Samt » veut dire « bonjour » chez les mages.</p>
+          <p class="ency-voir">Voir aussi : <a href="#dons">Les dons, en général</a> · <a href="#religion-mages">La religion des mages</a> · <a href="#vallee-mages">La vallée des mages</a> · <a href="#dragons">Les dragons</a></p>
+        </article>
+        <article class="ency-entry" id="gobelins">
+          <h3>Les gobelins</h3>
+          <p>Responsables de la distribution des ressources sur la Stare. Leur gare de ravitaillement, à l'est du Territoire Elfique, est un point névralgique de la voie ferrée qui entoure le territoire.</p>
+          <p class="ency-voir">Voir aussi : <a href="#vocations">Le principe des vocations</a> · <a href="#gare-gobelins">La gare de ravitaillement des Gobelins</a></p>
+        </article>
+        <article class="ency-entry" id="sirenes">
+          <h3>Les sirènes</h3>
+          <p>Peuple de l'Empire des Sirènes, au bord de la mer, que l'on peut « rejoindre » dit-on. Le Tome I garde leurs secrets : à suivre dans la suite de la saga.</p>
+          <p class="ency-voir">Voir aussi : <a href="#empire-sirenes">L&#x27;Empire des Sirènes</a> · <a href="#territoires">Des territoires par peuple</a></p>
+        </article>
+        <article class="ency-entry" id="lutins">
+          <h3>Les lutins</h3>
+          <p>Artistes de la Stare : ils assurent souvent des spectacles de rue dans le village elfique. Leur forêt s'étend au sud du Territoire Elfique.</p>
+          <p class="ency-voir">Voir aussi : <a href="#foret-lutins">La Forêt des Lutins</a> · <a href="#village-elfique">Le village elfique</a></p>
+        </article>
+        <article class="ency-entry" id="trolls">
+          <h3>Les trolls</h3>
+          <p>Habitants du Massif des Trolls, au nord de la Stare. Pour l'instant, on ne les connaît que par la carte et les récits.</p>
+          <p class="ency-voir">Voir aussi : <a href="#massif-trolls">Le Massif des Trolls</a></p>
+        </article>
+        <article class="ency-entry" id="metamorphes">
+          <h3>Les métamorphes</h3>
+          <p>Créatures cachées et légendaires, supposées capables de changer d'apparence. « On sait très bien que ce ne sont que des légendes », assure Licya. Ojin, lui, plaisante sur le risque d'être remplacé par un métamorphe…</p>
+          <p class="ency-voir">Voir aussi : <a href="#la-stare">La Stare</a></p>
+        </article>
+        <article class="ency-entry" id="titans">
+          <h3>Les titans</h3>
+          <p>Présences lointaines des récits anciens. On raconte qu'ils ont la paix : personne ne va les chercher sur leur terre.</p>
+          <p class="ency-voir">Voir aussi : <a href="#terre-titans">La terre des Titans</a></p>
+        </article>
+        <article class="ency-entry" id="relations-peuples">
+          <h3>Relations entre peuples</h3>
+          <p>Les vocations sont un accord ancien : chaque peuple tient un rôle pour l'ensemble. Les elfes assurent la sécurité de tous ; les fées réparent les dégâts, y compris ceux causés par l'armée ; les mages, jamais impliqués dans une guerre, accueillent et transmettent leur savoir ; les humains accueillent ceux qui quittent les mages et fournissent prothèses et inventions aux autres peuples. Un régiment elfique est même chargé du soutien aux créatures alliées.</p>
+          <p class="ency-voir">Voir aussi : <a href="#vocations">Le principe des vocations</a> · <a href="#armee-elfique">L&#x27;armée elfique</a> · <a href="#fees">Les fées</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="temps">Le temps et les cycles</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="cycles">
+          <h3>Les cycles d&#x27;hibernation</h3>
+          <p>Sur la Stare, le temps ne se mesure pas en années comme dans notre monde : il est rythmé par les cycles d'hibernation. Trois ans équivalent à environ cinq cycles. Le cycle structure la vie elfique : rentrée des nouvelles recrues à chaque nouveau cycle, salaire versé à chaque cycle, service minimum de cinq cycles. Les âges s'expriment aussi en cycles, et certains arbres sont vieux de centaines de cycles.</p>
+          <p class="ency-voir">Voir aussi : <a href="#lunes">Les Lunes</a> · <a href="#parcours-soldat">Le parcours du soldat elfe</a> · <a href="#don-savant">Le don du savant</a></p>
+        </article>
+        <article class="ency-entry" id="lunes">
+          <h3>Les Lunes</h3>
+          <p>Les mois sont comptés en Lunes, c'est-à-dire en pleines lunes. Une audience peut durer « des lunes », et des armes peuvent avoir été fabriquées « il y a quelques lunes ».</p>
+          <p class="ency-voir">Voir aussi : <a href="#cycles">Les cycles d&#x27;hibernation</a> · <a href="#uizor">L&#x27;uizor, langue de la Stare</a></p>
+        </article>
+        <article class="ency-entry" id="hibernation-force">
+          <h3>L&#x27;hibernation des Elfes de Force</h3>
+          <p>Les Elfes de Force dorment d'un sommeil profond et irrévocable, un repos absolu différent du sommeil habituel. Mais pas tous en même temps : un système de rotation fait veiller les éveillés, qui avancent et portent les endormis en charrettes. En général, la durée d'éveil vaut deux fois celle du repos. Au réveil, les forces sont renouvelées.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes-vitesse-force">Elfes de Vitesse et Elfes de Force</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a></p>
+        </article>
+        <article class="ency-entry" id="unites-quotidien">
+          <h3>Heures, jours et rotations</h3>
+          <p>Heures, jours et semaines coexistent avec les cycles et les Lunes. Les soldats elfes combattent par rotations de huit heures, trois rotations par jour. Et pour mesurer l'endurance d'un dragon, on parle d'« hibernations féeriques » : il peut rester éveillé dix hibernations féeriques.</p>
+          <p class="ency-voir">Voir aussi : <a href="#dragons">Les dragons</a> · <a href="#armee-elfique">L&#x27;armée elfique</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="pouvoirs">Pouvoirs et dons</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="dons">
+          <h3>Les dons, en général</h3>
+          <p>Les dons sont des capacités accordées par Dieu, « comme un sens en plus ». La plupart ont des limites très concrètes, et chaque mage doit mettre le sien au service de tous. On peut vivre toute une vie sans jamais recevoir de don ; les jeunes peuvent l'attendre avec impatience. Aucun système de sorts ou d'incantations : les dons semblent innés.</p>
+          <p class="ency-voir">Voir aussi : <a href="#mages">Les mages</a> · <a href="#religion-mages">La religion des mages</a> · <a href="#gardien-souvenirs">Le Gardien des Souvenirs</a></p>
+        </article>
+        <article class="ency-entry" id="don-controle">
+          <h3>Le don de contrôle des créatures</h3>
+          <p>Certains sorciers peuvent contrôler n'importe quelle créature : ordonner à un dragon de partir, ou de poser la tête au sol. Limite pratique : ils mettent du temps à arriver sur place, parfois une journée de retard. En attendant, ce sont les elfes qui ralentissent les dragons.</p>
+          <p class="ency-voir">Voir aussi : <a href="#dragons">Les dragons</a> · <a href="#elfes">Les elfes</a></p>
+        </article>
+        <article class="ency-entry" id="don-guerison-mage">
+          <h3>Le don de guérison des mages</h3>
+          <p>Certains mages possèdent un don de guérison. Lors d'une épidémie passée, il s'est révélé insuffisant avant la découverte d'un remède par d'autres mages. À ne pas confondre avec la guérison féerique, qui est la vocation d'un peuple entier.</p>
+          <p class="ency-voir">Voir aussi : <a href="#fees">Les fées</a> · <a href="#dons">Les dons, en général</a></p>
+        </article>
+        <article class="ency-entry" id="don-savant">
+          <h3>Le don du savant</h3>
+          <p>Poser une question par cycle, et en connaître immédiatement la réponse, « comme si je l'avais toujours su et que je l'avais juste oubliée ». C'est le don de Grand-mère, l'aînée de la vallée des mages, qui sélectionne les questions les plus pertinentes qu'on lui soumet.</p>
+          <p class="ency-voir">Voir aussi : <a href="#grand-mere">Grand-mère</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a></p>
+        </article>
+        <article class="ency-entry" id="gardien-souvenirs">
+          <h3>Le Gardien des Souvenirs</h3>
+          <p>Le don d'Abjen ressemble à un contrôle de l'esprit, mais relève davantage de la communication : il absorbe en lui les émotions et les souvenirs d'autrui, tristesse, images horribles, ou même la colère d'un dragon qu'il calme ainsi, et les conserve jusqu'à ce que leur propriétaire les réclame, ce qui peut ne jamais arriver. Il peut rendre un souvenir perdu en prononçant les mots « Rappelle-toi ».</p>
+          <p class="ency-voir">Voir aussi : <a href="personnages.html">Les personnages</a> · <a href="#dragons">Les dragons</a> · <a href="#dons">Les dons, en général</a></p>
+        </article>
+        <article class="ency-entry" id="telekinesie">
+          <h3>La télékinésie de Jara</h3>
+          <p>Déplacer n'importe quoi à la vitesse souhaitée, y compris soi-même, et transporter plusieurs personnes en se tenant par la main. La limite est redoutable : on ne peut emprunter que des chemins parfaitement mémorisés. En cas de collision avec un obstacle, les molécules de l'élément déplacé s'éparpillent sur des kilomètres.</p>
+          <p class="ency-voir">Voir aussi : <a href="personnages.html">Les personnages</a> · <a href="#dons">Les dons, en général</a></p>
+        </article>
+        <article class="ency-entry" id="don-invisibilite">
+          <h3>Le don d&#x27;invisibilité</h3>
+          <p>Dit très courant, autrefois perçu comme l'un des plus faibles : on pensait qu'il ne servait qu'à rendre les objets invisibles. Son effet est irréversible, ce qui devrait inciter à la prudence…</p>
+          <p class="ency-voir">Voir aussi : <a href="#dons">Les dons, en général</a> · <a href="#mages">Les mages</a></p>
+        </article>
+        <article class="ency-entry" id="capacites-peuples">
+          <h3>Capacités des autres peuples</h3>
+          <p>Les elfes ont une vitesse et une endurance hors normes, mais s'épuisent après plusieurs jours de combat et craignent les infections si l'hygiène est négligée. Les fées guérissent, trouvent l'eau pure et lisent les étoiles, avec une magie limitée. Les humains n'ont aucune capacité particulière, compensée par leurs inventions.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes">Les elfes</a> · <a href="#fees">Les fées</a> · <a href="#humains">Les humains</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="creatures">Les créatures</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="dragons">
+          <h3>Les dragons</h3>
+          <p>Ils peuvent apparaître en colonie. Écailles épaisses formant une carapace : les épées elfiques y font l'effet de cure-dents, on tape pour déstabiliser plus que pour blesser. Longues ailes raclant la terre, queue qui chasse comme un cheval chasse les mouches, griffes, et jet de flamme sortant du gosier. Leur point faible : les yeux. La procédure elfique consiste à les ralentir en attendant les sorciers capables de les contrôler, sans alarmer la population. Un mage au don adapté peut aussi calmer un dragon en absorbant sa colère, et les mages apprennent la monte de dragons.</p>
+          <p class="ency-voir">Voir aussi : <a href="#don-controle">Le don de contrôle des créatures</a> · <a href="#gardien-souvenirs">Le Gardien des Souvenirs</a> · <a href="#mages">Les mages</a></p>
+        </article>
+        <article class="ency-entry" id="phenix">
+          <h3>Les phénix</h3>
+          <p>Oiseaux majestueux aux ailes flamboyantes, au plumage ardent et aux yeux d'ambre. Un phénix peut embraser quelques plumes pour cuire de la nourriture, projeter des braises, ou sacrifier une grande partie de son plumage pour dégager une lumière ardente. Il irradie une chaleur rassurante et peut envelopper un enfant de ses ailes contre le froid. Capable de pêcher, de rapporter fruits et poisson, de comprendre un ordre et de transporter une petite créature dans ses serres, il reste une créature de légende pour la plupart des habitants de la Stare.</p>
+          <p class="ency-voir">Voir aussi : <a href="#la-stare">La Stare</a> · <a href="#mages">Les mages</a></p>
+        </article>
+        <article class="ency-entry" id="dodo">
+          <h3>Le dodo</h3>
+          <p>Gros gibier des forêts elfiques, « bien dodu », capable de charger son agresseur. Rapporter le plus grand gibier possible est un exercice d'entraînement pour les jeunes soldats.</p>
+          <p class="ency-voir">Voir aussi : <a href="#centre-formation">Le centre de formation</a> · <a href="#elfes">Les elfes</a></p>
+        </article>
+        <article class="ency-entry" id="autres-animaux">
+          <h3>Autres animaux de la Stare</h3>
+          <p>Chiens domestiques, montures de charrettes, poissons de fleuve, et oiseaux ordinaires dont le chant à l'aube sert de signal de réveil dans la vallée des mages.</p>
+          <p class="ency-voir">Voir aussi : <a href="#vallee-mages">La vallée des mages</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="institutions">Institutions et pouvoir</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="grand-conseil">
+          <h3>Le Grand Conseil et la table des accords</h3>
+          <p>Le Grand Conseil est l'instance d'autorité de la Stare, où siègent des représentants des peuples. La table des accords accueille notamment les représentants des elfes : les colonels sont assurés d'y avoir leur place un jour, si une place se libère et s'ils restent en vie. Le poste de colonel attire les convoitises, et certains se font tuer pour prendre la place d'un autre.</p>
+          <p class="ency-voir">Voir aussi : <a href="#armee-elfique">L&#x27;armée elfique</a> · <a href="#grands-generaux">Les grands généraux</a></p>
+        </article>
+        <article class="ency-entry" id="armee-elfique">
+          <h3>L&#x27;armée elfique</h3>
+          <p>Environ trois cents soldats, des dizaines de sergents et caporaux, douze lieutenants, quatre capitaines, quatre colonels et quatre grands généraux. Chaque colonel est responsable d'un régiment ; les capitaines divisent les objectifs entre leurs lieutenants ; chaque lieutenant commande trois brigades d'une dizaine de soldats, encadrées par un sergent et son caporal. Les épithètes, comme « la sévère » ou « le sage », sont réservées aux grands généraux et à leurs colonels.</p>
+          <p class="ency-voir">Voir aussi : <a href="#grands-generaux">Les grands généraux</a> · <a href="#sections">Régiments et sections</a> · <a href="#base-elfique">La base, quartier général elfique</a></p>
+        </article>
+        <article class="ency-entry" id="grands-generaux">
+          <h3>Les grands généraux</h3>
+          <p>Farnit, la sévère, siège au Grand Conseil ; Aramis, le persévérant, est son adjoint pour représenter les elfes ; Darjus, le sage, est grand juge pour les conflits de grande envergure et chargé des formations ; Sardek, la guerrière, plus proche de l'armée, transmet les ordres aux colonels et accueille les nouvelles recrues. Gamim, ancien grand général démissionnaire, n'a plus donné de nouvelles depuis son retrait.</p>
+          <p class="ency-voir">Voir aussi : <a href="#grand-conseil">Le Grand Conseil et la table des accords</a> · <a href="#armee-elfique">L&#x27;armée elfique</a></p>
+        </article>
+        <article class="ency-entry" id="sections">
+          <h3>Régiments et sections</h3>
+          <p>Le régiment de Cydia compte trois sections : la sécurité intérieure, la poursuite des gnomes, la plus laborieuse, en traque jour et nuit, et la filature, la plus secrète, avec très peu de contacts avec les autres. Les trois autres régiments s'occupent des affaires internes aux elfes, du soutien aux créatures alliées, et de l'intervention d'urgence et de réserve. Les missions portent des codes, comme la « mission Zerd 53 », et les combattants ne peuvent pas tout raconter à leur famille, qui ne peut pas poser de questions.</p>
+          <p class="ency-voir">Voir aussi : <a href="#armee-elfique">L&#x27;armée elfique</a> · <a href="#gnomes">Les « gnomes »</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="parcours-soldat">
+          <h3>Le parcours du soldat elfe</h3>
+          <p>École, puis centre de formation pendant plusieurs cycles. Trois passages obligatoires à la base : une simple visite de familiarisation, une journée avec un soldat hors mission majeure, puis trois jours sous les ordres d'un sergent et de son caporal, très contrôlés, où l'on ne voit que ce qui est prévu. Viennent ensuite la brigade d'essai, la cérémonie de fin de formation et les sections de découvertes. Chaque elfe arrivé à l'âge adulte doit faire son service, cinq cycles d'hibernation minimum ; ensuite, choix entre poursuivre le service ou fonder une famille. On ne peut adopter en son propre nom avant d'avoir terminé ses cinq cycles. L'exclusion du village est l'une des sentences les plus sévères après la peine de mort.</p>
+          <p class="ency-voir">Voir aussi : <a href="#centre-formation">Le centre de formation</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a> · <a href="#base-elfique">La base, quartier général elfique</a></p>
+        </article>
+        <article class="ency-entry" id="religion-mages">
+          <h3>La religion des mages</h3>
+          <p>Dieu unique et créateur : les dons sont ses créations, et s'en remettre à lui procure la sérénité. Prière collective à l'aube en sortant des huttes, pour remercier Dieu d'une journée de plus, invocations murmurées, paumes tournées vers le ciel, assis au sol. Pas de hiérarchie réelle, pas de temple ni de prêtre : une éducation spirituelle et de l'autodiscipline. Si Dieu n'a pas puni quelqu'un en lui retirant son don, il serait présomptueux de le juger humainement. Et « ce qui était écrit était inévitable » : les épreuves sont écrites, mais nos réactions sont prévues.</p>
+          <p class="ency-voir">Voir aussi : <a href="#mages">Les mages</a> · <a href="#dons">Les dons, en général</a> · <a href="#grand-mere">Grand-mère</a></p>
+        </article>
+        <article class="ency-entry" id="grand-mere">
+          <h3>Grand-mère</h3>
+          <p>Aînée de la vallée des mages, appelée ainsi par tous ses habitants en raison de son extrême sagesse et de sa bonté. Figure quasi parentale pour toute la vallée, sans titre officiel, elle possède le don du savant : une question par cycle, et la réponse immédiate.</p>
+          <p class="ency-voir">Voir aussi : <a href="#don-savant">Le don du savant</a> · <a href="#vallee-mages">La vallée des mages</a></p>
+        </article>
+        <article class="ency-entry" id="salut-elfique">
+          <h3>« Soyez en paix »</h3>
+          <p>Le salut formel elfique devant les supérieurs : tête légèrement baissée, paumes jointes à l'horizontale, doigts pointant vers des directions opposées, en disant « Soyez en paix ». Vouvoiement envers les supérieurs et Grand-mère, tutoiement entre proches.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes">Les elfes</a> · <a href="#base-elfique">La base, quartier général elfique</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="quotidien">Vie quotidienne et culture</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="armes">
+          <h3>Armes et entraînement</h3>
+          <p>Épées, dagues, arcs et flèches pour les elfes ; versions en bois pour l'entraînement, jouets en bois bricolés pour les enfants, puis vraies armes fabriquées lors d'un entraînement dédié. Les exercices sont variés : traverser une distance sans être touché par des projectiles, chasse au gros gibier, combat à l'épée, et bras de fer pendant les pauses des soldats. Cydia manie deux épées à la fois ; Ojin est archer ; Okin, épéiste ; Licya porte une dague ; Yart maîtrise presque toutes les armes.</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes">Les elfes</a> · <a href="#dodo">Le dodo</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="inventions">
+          <h3>Les inventions humaines</h3>
+          <p>Entendeurs, prothèses, automates : les humains compensent l'absence de don par l'ingéniosité. Leur marché vend des inventions étranges, parfois l'œuvre de toute une vie, et un automate d'accueil garde l'entrée de leur territoire. Un petit chalet humain possède même, sur son porche, un fil à tirer et un panneau « Tirez-moi » qui déclenche une musique d'alerte.</p>
+          <p class="ency-voir">Voir aussi : <a href="#humains">Les humains</a> · <a href="#entendeurs">Les entendeurs</a> · <a href="#prothese">La prothèse, extension de bras</a> · <a href="#val">Val, le robot de Jussylia</a></p>
+        </article>
+        <article class="ency-entry" id="entendeurs">
+          <h3>Les entendeurs</h3>
+          <p>Petites billes placées dans les oreilles, permettant d'entendre n'importe quel son. Une invention humaine très prisée, jusque dans les foyers elfiques.</p>
+          <p class="ency-voir">Voir aussi : <a href="#inventions">Les inventions humaines</a> · <a href="#humains">Les humains</a></p>
+        </article>
+        <article class="ency-entry" id="prothese">
+          <h3>La prothèse, extension de bras</h3>
+          <p>Appareil remplaçant une main : il détecte les micromouvements de la peau, les convertit en signaux et interprète les intentions. Avec un peu de pratique, il s'utilise aussi instinctivement que la main d'origine, avec des mouvements fluides et une belle robustesse. C'est la spécialité de Jussylia, jeune inventrice humaine.</p>
+          <p class="ency-voir">Voir aussi : <a href="#inventions">Les inventions humaines</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="val">
+          <h3>Val, le robot de Jussylia</h3>
+          <p>Assistant robot construit par Jussylia : une sorte de boîte de conserve stockant des instruments dans ses nombreuses entrées, un « couteau suisse animé » aux dizaines de tentacules mécaniques servant de mains et de pieds. Il se déplace aussi en roulant, ne parle pas mais imprime ses messages, et répond aux questions comme une véritable encyclopédie. Il signale ses réactions par de petits bruits électroniques et une petite lumière sur le haut.</p>
+          <p class="ency-voir">Voir aussi : <a href="#inventions">Les inventions humaines</a> · <a href="personnages.html">Les personnages</a> · <a href="#village-humains">Le village des humains</a></p>
+        </article>
+        <article class="ency-entry" id="tweet">
+          <h3>Le Tweet</h3>
+          <p>Bâton de communication des mages : on écrit ou dessine sur n'importe quelle surface, et le bâton jumeau reproduit les mouvements, sans laisser de trace. On le secoue pour signaler qu'on veut écrire, l'autre secoue le sien quand il est prêt. Et surtout : on peut le casser pour le dupliquer.</p>
+          <p class="ency-voir">Voir aussi : <a href="#mages">Les mages</a> · <a href="#inventions">Les inventions humaines</a></p>
+        </article>
+        <article class="ency-entry" id="bonblions">
+          <h3>Les bonblions</h3>
+          <p>Friandises préférées de Licya : petites boules sucrées aux couleurs vives, au goût de fruits et de miel, qui fondent sur la langue et finissent sur une note acidulée faisant grimacer même les adultes. On les achète à la confiserie « Rime », dans la grande rue du village elfique. On raconte qu'on vendrait son âme pour des bonblions.</p>
+          <p class="ency-voir">Voir aussi : <a href="#confiserie-rime">La confiserie « Rime »</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="nourriture">
+          <h3>À table sur la Stare</h3>
+          <p>Pain et verre d'eau au petit déjeuner, poisson pêché et cuit au camp, gâteaux et pâtisseries offerts aux invités, thé de plantes infusées dans un bol d'eau bouillante et servi en verres, oranges et fruits, et même du poisson cuit aux plumes de phénix.</p>
+          <p class="ency-voir">Voir aussi : <a href="#phenix">Les phénix</a> · <a href="#bonblions">Les bonblions</a></p>
+        </article>
+        <article class="ency-entry" id="habitat">
+          <h3>Habitat et hygiène</h3>
+          <p>Dômes d'argile blanche chez les elfes, huttes chez les mages, maisons construites soi-même à partir de matériaux achetés. Dans la vallée des mages, les bains sont extrêmement rares, car ils gaspillent l'eau : on favorise les douches rapides, dans une hutte de terre cuite. En campagne, on se lave au point d'eau après le combat, car mourir d'une infection est facile.</p>
+          <p class="ency-voir">Voir aussi : <a href="#village-elfique">Le village elfique</a> · <a href="#vallee-mages">La vallée des mages</a></p>
+        </article>
+        <article class="ency-entry" id="vetements">
+          <h3>Vêtements et uniformes</h3>
+          <p>Uniformes militaires, tenue de formation, tenue de brigade d'essai, tenue grise des jeunes en formation, armure de cuir et de fer rouge laissée à l'entrée de la maison en cas d'urgence, casques colorés par unité, et cape des mages. Enfant, Licya porte une armure grise ou des vêtements classiques ; Ojin et Okin alternent armures grise, verte ou bleue, et tenue « chill ».</p>
+          <p class="ency-voir">Voir aussi : <a href="#elfes">Les elfes</a> · <a href="#mages">Les mages</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="fetes">
+          <h3>Fêtes et rites</h3>
+          <p>La fête de la paix, chez les humains, avec feux de joie et feux d'artifice. La prière collective des mages à l'aube. La cérémonie de fin de formation des soldats elfes. Les spectacles de rue des lutins. Et, dans la famille Pinabarles, la tradition d'une journée spéciale en ville à chaque retour de mission, confiserie et bonblions à la clé.</p>
+          <p class="ency-voir">Voir aussi : <a href="#humains">Les humains</a> · <a href="#religion-mages">La religion des mages</a> · <a href="#lutins">Les lutins</a> · <a href="#bonblions">Les bonblions</a></p>
+        </article>
+        <article class="ency-entry" id="uizor">
+          <h3>L&#x27;uizor, langue de la Stare</h3>
+          <p>Langue parlée par la majorité des habitants de la Stare, elle imprègne les noms, les expressions et les références culturelles du récit. En uizor, Licya signifie « lune » ou « nuit », et Cydia désigne le jour ou le soleil. « Samt » veut dire « bonjour » chez les mages, et « Rappelle-toi » est la formule du Gardien des Souvenirs.</p>
+          <p class="ency-voir">Voir aussi : <a href="#la-stare">La Stare</a> · <a href="#gardien-souvenirs">Le Gardien des Souvenirs</a> · <a href="#salut-elfique">« Soyez en paix »</a></p>
+        </article>
+        <article class="ency-entry" id="expressions">
+          <h3>Expressions de la Stare</h3>
+          <p>« On n'a pas dix cycles », « bayant aux corneilles », « ascenseur émotionnel », « purée ! » en guise de juron, « nabot », « escargot » pour la lenteur, « maillons faibles » pour ceux qu'on refuse d'abandonner, « cheveux blancs » pour la peur. Et des surnoms affectueux : Cydia devient Sicy, Licya devient Lacie, Jussylia devient Jussy.</p>
+          <p class="ency-voir">Voir aussi : <a href="#uizor">L&#x27;uizor, langue de la Stare</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a> · <a href="personnages.html">Les personnages</a></p>
+        </article>
+        <article class="ency-entry" id="objets">
+          <h3>Objets du quotidien</h3>
+          <p>Le carnet de cuir de Cydia, rempli d'observations, de croquis et de cartes annotées de mission. Un livre bilingue à couverture noire, étiquette dorée en lettres d'argent, cœur bleu en relief transpercé d'une dague, pages bordées d'or d'un côté et d'argent de l'autre. Charrettes de provisions, couvertures comptées, stocks au camp, gourdes, torches et pelles complètent l'équipement des voyageurs de la Stare.</p>
+          <p class="ency-voir">Voir aussi : <a href="personnages.html">Les personnages</a> · <a href="#uizor">L&#x27;uizor, langue de la Stare</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="lexique">Lexique de la Stare</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="lexique-entrees">
+          <h3>Les mots de la Stare</h3>
+          <p><strong>La Stare</strong> : l'immense île-monde, dont personne n'a jamais franchi les frontières. <strong>Vocation</strong> : rôle pris en charge par chaque peuple selon l'accord ancien. <strong>Cycle d'hibernation</strong> : unité de temps, trois ans valent environ cinq cycles. <strong>Lune</strong> : un mois, compté en pleines lunes. <strong>Uizor</strong> : langue majoritaire de la Stare. <strong>Samt</strong> : « bonjour » chez les mages. <strong>Don</strong> : capacité accordée par Dieu, un sens en plus, souvent limitée. <strong>Gardien des Souvenirs</strong> : titre et don d'Abjen. <strong>Grand Conseil</strong> : instance d'autorité de la Stare. <strong>Table des accords</strong> : instance de représentation des peuples. <strong>Centre de formation</strong> : école militaire des jeunes elfes. <strong>Brigade</strong> : unité de soldats commandée par un sergent et son caporal. <strong>Land</strong> : territoire d'un peuple, comme le Land des Fées. <strong>Pinabarles</strong> : nom de famille de Cydia et Licya. <strong>Mission Zerd 53</strong> : exemple de code de mission elfique.</p>
+          <p class="ency-voir">Voir aussi : <a href="#vocations">Le principe des vocations</a> · <a href="#cycles">Les cycles d&#x27;hibernation</a> · <a href="#uizor">L&#x27;uizor, langue de la Stare</a> · <a href="voc-quiz.html">Vocabulaire et quiz : quel peuple es-tu ?</a></p>
+        </article>
+      </div>
+      <h3 class="ency-section" id="figures">Figures de la Stare</h3>
+      <div class="ency-grid">
+        <article class="ency-entry" id="famille-pinabarles">
+          <h3>La famille Pinabarles</h3>
+          <p>Durest Pinabarles, père de Cydia, tient le foyer, prépare le thé et raffole des entendeurs. Mardaous Pinabarles, sa mère, est enseignante à l'école elfique. Cydia et Licya portent leur nom.</p>
+          <p class="ency-voir">Voir aussi : <a href="personnages.html">Les personnages</a> · <a href="#entendeurs">Les entendeurs</a></p>
+        </article>
+        <article class="ency-entry" id="figures-armee">
+          <h3>Dans l&#x27;armée elfique</h3>
+          <p>Outre les grands généraux, on croise Irdis, supérieur « pas un tyran malhonnête », Misan, soldate de la même unité que Cydia, Driksach, soldat grand aux cheveux bouclés « en nuage » qui guide les recrues lors de leur première visite à la base, Rink, sergente réputée droite et honnête, Fastir, caporal à l'air hautain, et Knite, sergente. Haod, Sorep et Rihde sont des camarades de promotion affectés à la sécurité.</p>
+          <p class="ency-voir">Voir aussi : <a href="#armee-elfique">L&#x27;armée elfique</a> · <a href="#grands-generaux">Les grands généraux</a> · <a href="#base-elfique">La base, quartier général elfique</a></p>
+        </article>
+        <article class="ency-entry" id="figures-mages-humains">
+          <h3>Chez les mages et les humains</h3>
+          <p>Grand-mère, aînée de la vallée des mages au don du savant. Abjen, jeune mage gardien des souvenirs. Jara, mage d'exception au don de télékinésie, et son frère Velmos. Herty, mage d'un récit ancien, au don d'invisibilité, dont l'épouse pratiquait l'alchimie. Chez les humains, Jussylia, dite Jussy, jeune inventrice « génie à l'état pur », et Val, son robot assistant.</p>
+          <p class="ency-voir">Voir aussi : <a href="#grand-mere">Grand-mère</a> · <a href="#gardien-souvenirs">Le Gardien des Souvenirs</a> · <a href="#telekinesie">La télékinésie de Jara</a> · <a href="#val">Val, le robot de Jussylia</a></p>
+        </article>
       </div>
 
       <div class="hr-fantasy"></div>
+      <p>
+        Tu veux savoir à quel peuple tu appartiendrais ? Fais le <a href="voc-quiz.html">quiz des vocations</a>,
+        puis rencontre <a href="personnages.html">les personnages</a>.
+      </p>
     </section>
   </main>
 
@@ -100,5 +482,5 @@
     © 2025–2026 – Iyon Jue · Âmes ardentes. Tous droits réservés.
   </footer>
 
-  <script src="site.js?v=20261224"></script>
+  <script src="site.js?v=20261224b"></script>
 </body></html>
