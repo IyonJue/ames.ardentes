@@ -330,140 +330,684 @@
 
   // ===== QUIZ DE VOCATION =====
   var quizPeuples = {
-    elfe: {
-      nom: 'Elfe',
-      vocation: 'Forces armées de la Stare',
-      texte: 'Tu tiens la ligne et tu protèges les autres en première ligne. Loyal·e et déterminé·e, tu refuses pourtant d’obéir les yeux fermés quand quelque chose sonne faux.',
-      forces: 'Courage, endurance, sens du devoir',
-      vigilance: 'Ne pas porter toutes les batailles tout·e seul·e',
-      personnage: 'Cydia',
-      lieu: 'Le village elfique',
-      lieuHref: 'univers.html#village-elfique'
-    },
-    fee: {
-      nom: 'Fée',
-      vocation: 'Guérisseuses et guérisseurs de la Stare',
-      texte: 'Tu sais que tout combat laisse des cicatrices. Ton énergie va à réparer, apaiser et recoudre ce qui peut encore l’être, avec une douceur qui n’a rien de fragile.',
-      forces: 'Compassion, patience, présence rassurante',
-      vigilance: 'Penser aussi à te soigner toi-même',
-      personnage: 'Les fées du Land',
-      lieu: 'Le Land des Fées',
-      lieuHref: 'univers.html#land-fees'
-    },
-    mage: {
-      nom: 'Mage',
-      vocation: 'Religieux et gardiens des dons',
-      texte: 'Tu observes avant de juger, tu gardes les secrets le temps de comprendre, et tu sais que les souvenirs et les histoires peuvent sauver l’avenir.',
-      forces: 'Sagesse, écoute, mémoire, calme',
-      vigilance: 'Ne pas rester spectateur·rice trop longtemps',
-      personnage: 'Abjen',
-      lieu: 'La vallée des mages',
-      lieuHref: 'univers.html#vallee-mages'
-    },
-    gobelin: {
-      nom: 'Gobelin',
-      vocation: 'Distribution des ressources',
-      texte: 'Tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout. Sans toi, rien n’arriverait à temps, ni au bon endroit.',
-      forces: 'Organisation, prévoyance, sens du collectif',
-      vigilance: 'Laisser une place à l’imprévu et au plaisir',
-      personnage: 'Les gobelins de la gare de ravitaillement',
-      lieu: 'La gare de ravitaillement des Gobelins',
-      lieuHref: 'univers.html#gare-gobelins'
-    },
-    humain: {
-      nom: 'Humain',
-      vocation: 'Inventeurs de la Stare',
-      texte: 'Tu improvises, tu inventes, tu bidouilles des solutions là où les autres voient des impasses. Aucun don ? Aucun problème : tu fabriques l’outil qu’il te faut.',
-      forces: 'Créativité, débrouillardise, curiosité',
-      vigilance: 'Terminer un projet avant d’en commencer trois',
-      personnage: 'Jussylia',
-      lieu: 'Le village des humains',
-      lieuHref: 'univers.html#village-humains'
-    }
-  };
+  "elfe_vitesse": {
+    "nom": "Elfe de Vitesse",
+    "vocation": "Forces armées de la Stare",
+    "texte": "Rapide, précis·e et loyal·e, tu tiens la ligne en première ligne. Tu refuses pourtant d’obéir les yeux fermés quand quelque chose sonne faux.",
+    "forces": "Vitesse, courage, sens du devoir",
+    "vigilance": "Ne pas porter toutes les batailles tout·e seul·e",
+    "personnage": "Cydia",
+    "lieu": "le village elfique",
+    "lieuHref": "univers.html#village-elfique"
+  },
+  "elfe_force": {
+    "nom": "Elfe de Force",
+    "vocation": "La résistance incarnée",
+    "texte": "On te surnomme peut-être « gnome » avec mépris, mais tu es parmi les créatures les plus résistantes de la Stare. Tu avances en portant les autres, au propre comme au figuré, et tu sais quand il faut dormir pour repartir plus fort·e.",
+    "forces": "Force, endurance, solidarité",
+    "vigilance": "Ne pas tout encaisser en silence",
+    "personnage": "Les Elfes de Force",
+    "lieu": "les Elfes de Force",
+    "lieuHref": "univers.html#elfes-vitesse-force"
+  },
+  "fee": {
+    "nom": "Fée",
+    "vocation": "Guérisseuses et guérisseurs de la Stare",
+    "texte": "Tu sais que tout combat laisse des cicatrices. Ton énergie va à réparer, apaiser et recoudre ce qui peut encore l’être, avec une douceur qui n’a rien de fragile.",
+    "forces": "Compassion, patience, présence rassurante",
+    "vigilance": "Penser aussi à te soigner toi-même",
+    "personnage": "Les fées du Land",
+    "lieu": "le Land des Fées",
+    "lieuHref": "univers.html#land-fees"
+  },
+  "mage": {
+    "nom": "Mage",
+    "vocation": "Religieux et gardiens des dons",
+    "texte": "Tu observes avant de juger, tu gardes les secrets le temps de comprendre, et tu sais que les souvenirs et les histoires peuvent sauver l’avenir.",
+    "forces": "Sagesse, écoute, mémoire, calme",
+    "vigilance": "Ne pas rester spectateur·rice trop longtemps",
+    "personnage": "Abjen",
+    "lieu": "la vallée des mages",
+    "lieuHref": "univers.html#vallee-mages"
+  },
+  "gobelin": {
+    "nom": "Gobelin",
+    "vocation": "Distribution des ressources",
+    "texte": "Tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout. Sans toi, rien n’arriverait à temps, ni au bon endroit.",
+    "forces": "Organisation, prévoyance, sens du collectif",
+    "vigilance": "Laisser une place à l’imprévu et au plaisir",
+    "personnage": "Les gobelins de la gare",
+    "lieu": "la gare de ravitaillement des Gobelins",
+    "lieuHref": "univers.html#gare-gobelins"
+  },
+  "humain": {
+    "nom": "Humain",
+    "vocation": "Inventeurs de la Stare",
+    "texte": "Tu improvises, tu inventes, tu bidouilles des solutions là où les autres voient des impasses. Aucun don ? Aucun problème : tu fabriques l’outil qu’il te faut.",
+    "forces": "Créativité, débrouillardise, curiosité",
+    "vigilance": "Terminer un projet avant d’en commencer trois",
+    "personnage": "Jussylia",
+    "lieu": "le village des humains",
+    "lieuHref": "univers.html#village-humains"
+  },
+  "sirene": {
+    "nom": "Sirène",
+    "vocation": "Peuple de l’Empire des Sirènes",
+    "texte": "Mystérieuse et libre, tu appartiens à la mer et aux horizons que personne n’a encore franchis. On ne te connaît pas encore bien sur la Stare, et c’est exactement ce qui te rend fascinante.",
+    "forces": "Liberté, intuition, charisme",
+    "vigilance": "Ne pas disparaître dès qu’on s’attache à toi",
+    "personnage": "L’Empire des Sirènes",
+    "lieu": "l’Empire des Sirènes",
+    "lieuHref": "univers.html#empire-sirenes"
+  },
+  "lutin": {
+    "nom": "Lutin",
+    "vocation": "Artistes de la Stare",
+    "texte": "Tu transformes les rues en scènes et les journées grises en spectacles. Ton humour et ta légèreté sont une vraie force : tu sais rendre le sourire à un village entier.",
+    "forces": "Humour, créativité, joie contagieuse",
+    "vigilance": "Dire aussi les choses sérieuses quand il le faut",
+    "personnage": "Les lutins artistes",
+    "lieu": "la Forêt des Lutins",
+    "lieuHref": "univers.html#foret-lutins"
+  },
+  "troll": {
+    "nom": "Troll",
+    "vocation": "Gardiens du Massif",
+    "texte": "Imposant·e, patient·e et bien plus malin·e qu’on ne le croit, tu gardes tes montagnes et tes passages. On te sous-estime souvent, à tort.",
+    "forces": "Patience, force tranquille, sens du territoire",
+    "vigilance": "Sortir parfois de ta grotte",
+    "personnage": "Les trolls du Massif",
+    "lieu": "le Massif des Trolls",
+    "lieuHref": "univers.html#massif-trolls"
+  },
+  "metamorphe": {
+    "nom": "Métamorphe",
+    "vocation": "Créature de légende",
+    "texte": "Insaisissable, tu t’adaptes à toutes les situations et à tous les visages. Officiellement, tu n’existes pas. Officieusement, tout le monde se demande si tu n’es pas déjà là.",
+    "forces": "Adaptation, discrétion, intelligence sociale",
+    "vigilance": "Ne pas te perdre dans tes propres rôles",
+    "personnage": "Les métamorphes légendaires",
+    "lieu": "les métamorphes",
+    "lieuHref": "univers.html#metamorphes"
+  },
+  "titan": {
+    "nom": "Titan",
+    "vocation": "Présence légendaire",
+    "texte": "Tu as la paix, et personne ne vient te chercher sur ta terre lointaine. Rare, immense et serein·e, tu observes la Stare de très loin, avec le recul des légendes.",
+    "forces": "Sérénité, recul, présence",
+    "vigilance": "Redescendre parfois parmi les autres",
+    "personnage": "Les titans des récits anciens",
+    "lieu": "la terre des Titans",
+    "lieuHref": "univers.html#terre-titans"
+  }
+};
 
   var quizQuestions = [
-    {
-      question: 'Quand tu arrives dans un groupe en crise, on te reproche souvent de :',
-      options: [
-        { label: 'Prendre trop vite le commandement.', peuple: 'elfe' },
-        { label: 'Vouloir apaiser tout le monde avant d’agir.', peuple: 'fee' },
-        { label: 'Observer longtemps sans parler.', peuple: 'mage' },
-        { label: 'Vérifier ce qu’il reste comme ressources.', peuple: 'gobelin' },
-        { label: 'Bidouiller une solution sans attendre l’accord de tous.', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'Une journée libre sur la Stare, tu la passes :',
-      options: [
-        { label: 'À t’entraîner sous l’immense chêne.', peuple: 'elfe' },
-        { label: 'Dans le Land des Fées, au milieu des champignons géants.', peuple: 'fee' },
-        { label: 'Dans la vallée des mages, entre méditation et point d’eau.', peuple: 'mage' },
-        { label: 'À la gare de ravitaillement, à tout remettre en ordre.', peuple: 'gobelin' },
-        { label: 'Au marché des humains, à démonter des inventions.', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'On t’offre un objet de la Stare. Tu choisis :',
-      options: [
-        { label: 'Un casque aux couleurs de ton unité.', peuple: 'elfe' },
-        { label: 'Une pincée de poussière féerique dorée.', peuple: 'fee' },
-        { label: 'Un Tweet, le bâton qui écrit à distance.', peuple: 'mage' },
-        { label: 'Les clés des réserves de la Stare.', peuple: 'gobelin' },
-        { label: 'Des entendeurs pour tout entendre.', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'Un dragon approche du village. Ton premier réflexe :',
-      options: [
-        { label: 'Te placer en première ligne pour le ralentir.', peuple: 'elfe' },
-        { label: 'Préparer de quoi soigner les blessés.', peuple: 'fee' },
-        { label: 'Chercher à calmer sa colère.', peuple: 'mage' },
-        { label: 'Organiser l’évacuation et protéger les stocks.', peuple: 'gobelin' },
-        { label: 'Construire en vitesse une machine pour aider.', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'Si tu découvrais un énorme secret sur la Stare, tu :',
-      options: [
-        { label: 'Le remontes à tes supérieurs, en exigeant des réponses.', peuple: 'elfe' },
-        { label: 'Te demandes d’abord qui ce secret risque de blesser.', peuple: 'fee' },
-        { label: 'Le gardes le temps de tout comprendre.', peuple: 'mage' },
-        { label: 'Calcules ce que sa révélation changerait pour tous.', peuple: 'gobelin' },
-        { label: 'Trouves un moyen de le vérifier par toi-même.', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'Ce qui te fait le plus peur :',
-      options: [
-        { label: 'Décevoir ceux qui comptent sur toi.', peuple: 'elfe' },
-        { label: 'Ne pas pouvoir réparer ce qui a été brisé.', peuple: 'fee' },
-        { label: 'Oublier, ou voir les autres oublier.', peuple: 'mage' },
-        { label: 'Que tout le système s’effondre faute d’organisation.', peuple: 'gobelin' },
-        { label: 'Qu’on t’interdise d’essayer, d’inventer, de tenter.', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'Ta devise sur la Stare serait plutôt :',
-      options: [
-        { label: '« Soyez en paix », mais tiens la ligne.', peuple: 'elfe' },
-        { label: '« Tout ce qui peut être recousu doit l’être. »', peuple: 'fee' },
-        { label: '« Rappelle-toi. »', peuple: 'mage' },
-        { label: '« Chaque ressource à sa place, pour chacun. »', peuple: 'gobelin' },
-        { label: '« Si ça n’existe pas, on le fabrique. »', peuple: 'humain' }
-      ]
-    },
-    {
-      question: 'Dernière épreuve : il ne reste qu’une poignée de bonblions pour tout le groupe. Tu :',
-      options: [
-        { label: 'Les donnes aux plus jeunes, sans hésiter.', peuple: 'elfe' },
-        { label: 'Les partages pour que personne ne soit triste.', peuple: 'fee' },
-        { label: 'Savoure le tien lentement, en gardant le souvenir du goût.', peuple: 'mage' },
-        { label: 'Les répartis au bonblion près, équitablement.', peuple: 'gobelin' },
-        { label: 'Inventes une recette pour en fabriquer d’autres.', peuple: 'humain' }
-      ]
-    }
-  ];
+  {
+    "question": "Quand tu arrives dans un groupe en crise, on te reproche souvent de :",
+    "options": [
+      {
+        "label": "Prendre trop vite le commandement.",
+        "points": {
+          "elfe_vitesse": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Porter tout le monde, au propre comme au figuré.",
+        "points": {
+          "elfe_force": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Observer longtemps sans parler.",
+        "points": {
+          "mage": 2,
+          "metamorphe": 1
+        }
+      },
+      {
+        "label": "Te poster à l’entrée et ne laisser passer personne.",
+        "points": {
+          "troll": 2,
+          "gobelin": 1
+        }
+      },
+      {
+        "label": "Bidouiller une solution sans attendre l’accord de tous.",
+        "points": {
+          "humain": 2,
+          "lutin": 1
+        }
+      },
+      {
+        "label": "Disparaître, puis réapparaître avec la solution.",
+        "points": {
+          "metamorphe": 2,
+          "sirene": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Une journée libre sur la Stare, tu la passes :",
+    "options": [
+      {
+        "label": "À t’entraîner sous l’immense chêne.",
+        "points": {
+          "elfe_vitesse": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Dans le Land des Fées, au milieu des champignons géants.",
+        "points": {
+          "fee": 2,
+          "lutin": 1
+        }
+      },
+      {
+        "label": "Dans la vallée des mages, entre méditation et point d’eau.",
+        "points": {
+          "mage": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Très loin, là où personne ne vient te chercher.",
+        "points": {
+          "titan": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Au marché des humains, à démonter des inventions.",
+        "points": {
+          "humain": 2,
+          "gobelin": 1
+        }
+      },
+      {
+        "label": "Au bord de la mer, face à l’Empire des Sirènes.",
+        "points": {
+          "sirene": 2,
+          "titan": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "On t’offre un objet de la Stare. Tu choisis :",
+    "options": [
+      {
+        "label": "Un instrument pour donner des spectacles de rue.",
+        "points": {
+          "lutin": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Un coquillage qui chante comme la mer.",
+        "points": {
+          "sirene": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Un Tweet, le bâton qui écrit à distance.",
+        "points": {
+          "mage": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "Les clés des réserves de la Stare.",
+        "points": {
+          "gobelin": 2,
+          "troll": 1
+        }
+      },
+      {
+        "label": "Des entendeurs pour tout entendre.",
+        "points": {
+          "humain": 2,
+          "metamorphe": 1
+        }
+      },
+      {
+        "label": "Un masque qui change de visage.",
+        "points": {
+          "metamorphe": 2,
+          "lutin": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Un dragon approche du village. Ton premier réflexe :",
+    "options": [
+      {
+        "label": "Bloquer le passage de tout ton corps.",
+        "points": {
+          "troll": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Porter les plus faibles à l’abri, un par un.",
+        "points": {
+          "elfe_force": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Préparer de quoi soigner les blessés.",
+        "points": {
+          "fee": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Chercher à calmer sa colère.",
+        "points": {
+          "mage": 2,
+          "sirene": 1
+        }
+      },
+      {
+        "label": "Organiser l’évacuation et protéger les stocks.",
+        "points": {
+          "gobelin": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Distraire le dragon avec un spectacle improvisé.",
+        "points": {
+          "lutin": 2,
+          "metamorphe": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Si tu découvrais un énorme secret sur la Stare, tu :",
+    "options": [
+      {
+        "label": "Le gardes en toi, comme un secret de plusieurs siècles.",
+        "points": {
+          "titan": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Te demandes d’abord qui ce secret risque de blesser.",
+        "points": {
+          "fee": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Le gardes comme un passage de montagne : personne ne passe sans ton accord.",
+        "points": {
+          "troll": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Calcules ce que sa révélation changerait pour tous.",
+        "points": {
+          "gobelin": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "Trouves un moyen de le vérifier par toi-même.",
+        "points": {
+          "humain": 2,
+          "elfe_vitesse": 1
+        }
+      },
+      {
+        "label": "Le transformes en chanson que tout le monde retiendra.",
+        "points": {
+          "lutin": 2,
+          "sirene": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Ce qui te fait le plus peur :",
+    "options": [
+      {
+        "label": "Décevoir ceux qui comptent sur toi.",
+        "points": {
+          "elfe_vitesse": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Ne pas pouvoir réparer ce qui a été brisé.",
+        "points": {
+          "fee": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Oublier, ou voir les autres oublier.",
+        "points": {
+          "titan": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Que tout le système s’effondre faute d’organisation.",
+        "points": {
+          "gobelin": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "Qu’on abandonne les tiens pendant ton sommeil.",
+        "points": {
+          "elfe_force": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Qu’on découvre qui tu es vraiment.",
+        "points": {
+          "metamorphe": 2,
+          "sirene": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Ta devise sur la Stare serait plutôt :",
+    "options": [
+      {
+        "label": "« Soyez en paix », mais tiens la ligne.",
+        "points": {
+          "elfe_vitesse": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "« Tout ce qui peut être recousu doit l’être. »",
+        "points": {
+          "fee": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "« Rappelle-toi. »",
+        "points": {
+          "mage": 2,
+          "titan": 1
+        }
+      },
+      {
+        "label": "« Chaque ressource à sa place, pour chacun. »",
+        "points": {
+          "gobelin": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "« Un rire vaut mille discours. »",
+        "points": {
+          "lutin": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "« La mer ne se laisse pas enfermer. »",
+        "points": {
+          "sirene": 2,
+          "metamorphe": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Ton habitat idéal sur la Stare :",
+    "options": [
+      {
+        "label": "Un palais sous la mer, dans l’Empire des Sirènes.",
+        "points": {
+          "sirene": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Une charrette confortable, pour dormir en voyageant.",
+        "points": {
+          "elfe_force": 2,
+          "troll": 1
+        }
+      },
+      {
+        "label": "Un champignon géant dans le Land des Fées.",
+        "points": {
+          "fee": 2,
+          "lutin": 1
+        }
+      },
+      {
+        "label": "Une hutte dans la vallée des mages.",
+        "points": {
+          "mage": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Un atelier plein d’outils au village des humains.",
+        "points": {
+          "humain": 2,
+          "gobelin": 1
+        }
+      },
+      {
+        "label": "Une grotte dans le Massif des Trolls.",
+        "points": {
+          "troll": 2,
+          "titan": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Ton talent caché, ce serait plutôt :",
+    "options": [
+      {
+        "label": "Courir des heures sans t’arrêter.",
+        "points": {
+          "elfe_vitesse": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Porter ce que personne d’autre ne peut porter.",
+        "points": {
+          "elfe_force": 2,
+          "troll": 1
+        }
+      },
+      {
+        "label": "Guérir d’un simple toucher doré.",
+        "points": {
+          "fee": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Te souvenir de chaque pierre de ta montagne.",
+        "points": {
+          "troll": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Faire rire tout le monde, même les plus grincheux.",
+        "points": {
+          "lutin": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "Changer d’apparence à volonté.",
+        "points": {
+          "metamorphe": 2,
+          "lutin": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Une soirée réussie, pour toi, c’est :",
+    "options": [
+      {
+        "label": "Un feu de joie et des feux d’artifice à la fête de la paix.",
+        "points": {
+          "humain": 2,
+          "lutin": 1
+        }
+      },
+      {
+        "label": "Un spectacle de rue improvisé devant tout le village.",
+        "points": {
+          "lutin": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Le silence des étoiles, très loin de tout.",
+        "points": {
+          "titan": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Un repas partagé où rien ne manque à personne.",
+        "points": {
+          "gobelin": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Nager sous les étoiles, loin de tout.",
+        "points": {
+          "sirene": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Dormir profondément, pendant que d’autres veillent.",
+        "points": {
+          "elfe_force": 2,
+          "titan": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Dans une grande quête, ton rôle serait :",
+    "options": [
+      {
+        "label": "Éclaireur·euse rapide, toujours devant.",
+        "points": {
+          "elfe_vitesse": 2,
+          "metamorphe": 1
+        }
+      },
+      {
+        "label": "Force tranquille qui ouvre les passages.",
+        "points": {
+          "troll": 2,
+          "elfe_force": 1
+        }
+      },
+      {
+        "label": "Artiste qui garde le moral de la troupe.",
+        "points": {
+          "lutin": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Guide qui connaît les légendes et les chemins.",
+        "points": {
+          "mage": 2,
+          "titan": 1
+        }
+      },
+      {
+        "label": "Intendant·e : vivres, cartes et réserves.",
+        "points": {
+          "gobelin": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "Espion·ne que personne ne reconnaît jamais.",
+        "points": {
+          "metamorphe": 2,
+          "sirene": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": "Dernière épreuve : il ne reste qu’une poignée de bonblions pour tout le groupe. Tu :",
+    "options": [
+      {
+        "label": "Les donnes aux plus jeunes, sans hésiter.",
+        "points": {
+          "elfe_vitesse": 2,
+          "fee": 1
+        }
+      },
+      {
+        "label": "Les partages pour que personne ne soit triste.",
+        "points": {
+          "fee": 2,
+          "lutin": 1
+        }
+      },
+      {
+        "label": "Le gardes précieusement, comme un trésor des anciens temps.",
+        "points": {
+          "titan": 2,
+          "mage": 1
+        }
+      },
+      {
+        "label": "Les répartis au bonblion près, équitablement.",
+        "points": {
+          "gobelin": 2,
+          "humain": 1
+        }
+      },
+      {
+        "label": "Inventes une recette pour en fabriquer d’autres.",
+        "points": {
+          "humain": 2,
+          "lutin": 1
+        }
+      },
+      {
+        "label": "En gardes un pour l’offrir à la mer.",
+        "points": {
+          "sirene": 2,
+          "mage": 1
+        }
+      }
+    ]
+  }
+];
 
   function initTreeQuiz() {
     var qEl = document.getElementById('treeQuestion');
@@ -476,9 +1020,24 @@
     var answers = [];
 
     function scores() {
-      var s = { elfe: 0, fee: 0, mage: 0, gobelin: 0, humain: 0 };
-      answers.forEach(function (peuple) { s[peuple] += 1; });
+      var s = {};
+      Object.keys(quizPeuples).forEach(function (key) { s[key] = 0; });
+      answers.forEach(function (points) {
+        Object.keys(points).forEach(function (key) { s[key] += points[key]; });
+      });
       return s;
+    }
+
+    function maxScore(key) {
+      var total = 0;
+      quizQuestions.forEach(function (item) {
+        var best = 0;
+        item.options.forEach(function (opt) {
+          if (opt.points[key] && opt.points[key] > best) best = opt.points[key];
+        });
+        total += best;
+      });
+      return total;
     }
 
     function renderQuestion() {
@@ -494,7 +1053,7 @@
         btn.type = 'button';
         btn.textContent = opt.label;
         btn.addEventListener('click', function () {
-          answers.push(opt.peuple);
+          answers.push(opt.points);
           if (answers.length >= quizQuestions.length) renderResult();
           else renderQuestion();
         });
@@ -518,7 +1077,7 @@
       var ranking = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; });
       var winner = quizPeuples[ranking[0]];
       var second = quizPeuples[ranking[1]];
-      var percent = Math.round((s[ranking[0]] / quizQuestions.length) * 100);
+      var percent = Math.round((s[ranking[0]] / maxScore(ranking[0])) * 100);
       if (progressEl) progressEl.textContent = 'Résultat';
       if (barEl) barEl.style.width = '100%';
       qEl.textContent = 'La Stare a tranché…';
@@ -532,7 +1091,8 @@
           '<p><strong>Forces :</strong> ' + winner.forces + '<br>' +
           '<strong>Point de vigilance :</strong> ' + winner.vigilance + '<br>' +
           '<strong>Personnage proche de toi :</strong> ' + winner.personnage + '<br>' +
-          '<strong>Deuxième affinité :</strong> ' + second.nom + '</p>' +
+          '<strong>Deuxième affinité :</strong> ' + second.nom + ' · ' +
+          '<strong>Troisième :</strong> ' + quizPeuples[ranking[2]].nom + '</p>' +
           '<p class="quiz-result-links">' +
             '<a href="' + winner.lieuHref + '">Découvrir ' + winner.lieu.toLowerCase() + '</a> · ' +
             '<a href="personnages.html">Rencontrer les personnages</a> · ' +
