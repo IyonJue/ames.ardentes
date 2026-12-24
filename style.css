@@ -1338,3 +1338,42 @@ footer {
   .notebook-page { padding-left: 2.2rem; }
   .note-row .flip-card { width: 145px; }
 }
+
+/* ====== CARNET EN BAZAR : flèches, cercles, gribouillis ====== */
+.notebook-page { overflow: visible; }
+.notebook-page::after {
+  content: "✿ ★ ↝ ♡ ✎";
+  position: absolute; top: 0.7rem; right: 1.1rem;
+  font-family: "Segoe Script", cursive; color: rgba(150,80,50,.55);
+  font-size: 1.1rem; transform: rotate(4deg); letter-spacing: 0.4em;
+}
+.circled {
+  position: relative; display: inline-block; padding: 0 0.35em;
+}
+.circled::before {
+  content: ""; position: absolute; inset: -0.18em -0.05em;
+  border: 2.5px solid rgba(190,60,50,.75);
+  border-radius: 50% 46% 55% 48% / 62% 55% 48% 58%;
+  transform: rotate(-2deg);
+}
+.doodle-arrow {
+  color: #b03a30; font-size: 1.35em; font-weight: bold;
+  display: inline-block; transform: rotate(-6deg);
+}
+.sticky-note {
+  position: absolute; top: 3.4rem; right: 1.2rem; z-index: 4;
+  background: #ffe98a; color: #6b5510;
+  font-family: "Segoe Script", "Bradley Hand", cursive;
+  padding: 0.55rem 0.8rem; width: 118px; font-size: 0.9rem;
+  transform: rotate(5deg);
+  box-shadow: 0 5px 12px rgba(60,35,10,.3);
+}
+.note-row .flip-card:nth-child(odd) { transform: rotate(-3.2deg); }
+.note-row .flip-card:nth-child(even) { transform: rotate(2.6deg) translateY(10px); }
+.note-row .flip-card:nth-child(3n) { transform: rotate(-1.2deg) translateY(-7px); }
+.note-row .flip-card:nth-child(4n) { transform: rotate(3.8deg) translateY(4px); }
+.note-row .flip-card:hover { transform: rotate(0deg) scale(1.04); z-index: 5; }
+.note-hand:nth-of-type(odd) { transform: rotate(-1.4deg); }
+.note-hand:nth-of-type(even) { transform: rotate(0.9deg); margin-left: 2.2rem; }
+.note-title { text-decoration: underline wavy rgba(190,60,50,.6) 2px; text-underline-offset: 6px; }
+@media (max-width: 640px) { .sticky-note { display: none; } }
