@@ -1377,3 +1377,19 @@ footer {
 .note-hand:nth-of-type(even) { transform: rotate(0.9deg); margin-left: 2.2rem; }
 .note-title { text-decoration: underline wavy rgba(190,60,50,.6) 2px; text-underline-offset: 6px; }
 @media (max-width: 640px) { .sticky-note { display: none; } }
+
+/* ====== CARNET VRAIMENT EN BAZAR ====== */
+.note-row { gap: 0.4rem 0; padding: 0.6rem 0 1.2rem; }
+.note-row .flip-card { margin: -6px -14px 10px 0; }
+.note-row .flip-card:nth-child(1) { transform: rotate(-7deg) translateY(14px); }
+.note-row .flip-card:nth-child(2) { transform: rotate(5deg) translateY(-10px); z-index: 2; }
+.note-row .flip-card:nth-child(3) { transform: rotate(-3deg) translateY(22px); }
+.note-row .flip-card:nth-child(4) { transform: rotate(8deg) translateY(-4px); z-index: 2; }
+.note-row .flip-card:nth-child(5) { transform: rotate(-5.5deg) translateY(12px); }
+.note-row .flip-card:nth-child(6) { transform: rotate(3.5deg) translateY(-14px); z-index: 2; }
+.note-row .flip-card:hover { transform: rotate(0deg) scale(1.07); z-index: 9; }
+.note-hand { margin-left: 0.5rem; }
+.note-hand:nth-of-type(even) { margin-left: 4.5rem; transform: rotate(1.6deg); }
+.notebook-page:nth-of-type(odd) { transform: rotate(-0.35deg); }
+.notebook-page:nth-of-type(even) { transform: rotate(0.3deg); }
+.sticky-note { transform: rotate(-7deg); }
