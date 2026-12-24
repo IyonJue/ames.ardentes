@@ -1,597 +1,434 @@
-// Menu mobile
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
+// Âmes ardentes – interactions du site
+(function () {
+  'use strict';
 
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('open');
+  document.addEventListener('DOMContentLoaded', function () {
+    initMobileMenu();
+    initFlipCards();
+    initScrollTargets();
+    initTabs();
+    initMonthlyCalendar();
+    loadNextEvent();
+    initTreeQuiz();
   });
-}
 
-// Cartes personnages qui se retournent au clic
-document.querySelectorAll('.flip-card').forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('flipped');
-  });
-});
+  // ===== MENU MOBILE =====
+  function initMobileMenu() {
+    var menuToggle = document.getElementById('menuToggle');
+    var mainNav = document.getElementById('mainNav') || document.querySelector('.nav nav');
+    if (!menuToggle || !mainNav) return;
 
-document.querySelectorAll('[data-target]').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.preventDefault();
-    const id = btn.dataset.target;
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
-// ===== CALENDRIER MENSUEL AGENDA =====
-function initMonthlyCalendar() {
-  const calendarEl = document.querySelector('.calendar');
-  const eventsDataList = document.getElementById('eventsData');
-  if (!calendarEl || !eventsDataList) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.addEventListener('click', function () {
+      var isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
 
-  const monthYearEl = document.getElementById('calendarMonthYear');
-  const gridEl = calendarEl.querySelector('.calendar-grid');
-  const prevBtn = document.getElementById('prevMonth');
-  const nextBtn = document.getElementById('nextMonth');
+    mainNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
-  const eventDetail = document.getElementById('eventDetail');
-  const eventTitle = document.getElementById('eventTitle');
-  const eventMeta = document.getElementById('eventMeta');
-  const eventDescription = document.getElementById('eventDescription');
-  const eventGoogleLink = document.getElementById('eventGoogleLink');
+  // ===== CARTES PERSONNAGES =====
+  function initFlipCards() {
+    document.querySelectorAll('.flip-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        card.classList.toggle('flipped');
+      });
+    });
+  }
 
-  const events = Array.from(eventsDataList.querySelectorAll('.event-item')).map(li => ({
-    date: li.dataset.date,   // YYYY-MM-DD
-    time: li.dataset.time || '00:00',
-    end: li.dataset.end || '',
-    city: li.dataset.city || '',
-    title: li.dataset.title || '',
-    description: li.dataset.description || ''
-  }));
+  // ===== DÉFILEMENT DOUX (boutons data-target) =====
+  function initScrollTargets() {
+    document.querySelectorAll('[data-target]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var section = document.getElementById(btn.dataset.target);
+        if (section) section.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
 
-  let current = new Date();
-  current.setDate(1);
+  // ===== ONGLETS (univers) =====
+  function initTabs() {
+    document.querySelectorAll('.tabs').forEach(function (tabContainer) {
+      var buttons = tabContainer.querySelectorAll('.tab-btn');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.dataset.tab;
+          if (!id) return;
 
-  function renderCalendar() {
-    const year = current.getFullYear();
-    const month = current.getMonth(); // 0-11
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
 
-    const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-    monthYearEl.textContent = `${monthNames[month]} ${year}`;
-
-    // Nettoie les anciennes cases jours (on garde la première ligne avec .dow)
-    gridEl.querySelectorAll('.calendar-day').forEach(d => d.remove());
-
-    const firstDay = new Date(year, month, 1);
-    const startingWeekday = (firstDay.getDay() + 6) % 7; // Lundi=0
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    // Cases vides avant le 1er
-    for (let i = 0; i < startingWeekday; i++) {
-      const empty = document.createElement('div');
-      empty.className = 'calendar-day';
-      gridEl.appendChild(empty);
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-      const cell = document.createElement('div');
-      cell.className = 'calendar-day';
-
-      const num = document.createElement('div');
-      num.className = 'calendar-day-number';
-      num.textContent = day;
-      cell.appendChild(num);
-
-      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
-      events
-        .filter(ev => ev.date === dateStr)
-        .forEach(ev => {
-          const chip = document.createElement('div');
-          chip.className = 'calendar-event';
-          chip.textContent = ev.title || 'Événement';
-          chip.addEventListener('click', () => showEvent(ev));
-          cell.appendChild(chip);
+          var section = tabContainer.closest('section');
+          if (!section) return;
+          section.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.classList.remove('active');
+          });
+          var panel = section.querySelector('#tab-' + id);
+          if (panel) panel.classList.add('active');
         });
-
-      gridEl.appendChild(cell);
-    }
+      });
+    });
   }
 
-  function showEvent(ev) {
-    if (!eventDetail) return;
-    eventDetail.style.display = 'block';
-    eventTitle.textContent = ev.title || 'Événement';
-    const metaParts = [];
-    if (ev.date) metaParts.push(ev.date);
-    if (ev.time) metaParts.push(`à ${ev.time}`);
-    if (ev.city) metaParts.push(ev.city);
-    eventMeta.textContent = metaParts.join(' – ');
-    eventDescription.textContent = ev.description || '';
+  // ===== ÉVÉNEMENTS : lecture des données de l'agenda =====
+  function parseEvents(doc) {
+    var list = doc.getElementById('eventsData');
+    if (!list) return [];
+    return Array.from(list.querySelectorAll('.event-item')).map(function (li) {
+      return {
+        date: li.dataset.date || '',
+        time: li.dataset.time || '',
+        end: li.dataset.end || '',
+        city: li.dataset.city || '',
+        title: li.dataset.title ||
+          (li.querySelector('strong') ? li.querySelector('strong').textContent.trim() : 'Événement'),
+        description: li.dataset.description || ''
+      };
+    }).filter(function (ev) { return ev.date; });
+  }
 
-    // Lien Google Agenda
-    const start = new Date(`${ev.date}T${ev.time || '00:00'}:00`);
-    let end;
-    if (ev.end) {
-      end = new Date(`${ev.date}T${ev.end}:00`);
-    } else {
-      end = new Date(start.getTime() + 2 * 60 * 60 * 1000); // +2h par défaut
-    }
+  function eventDate(ev) {
+    return new Date(ev.date + 'T' + (ev.time || '00:00') + ':00');
+  }
 
-    function formatForGCal(d) {
-      return d.toISOString().replace(/-|:|\\.\\d\\d\\d/g, '');
-    }
-
-    const startStr = formatForGCal(start);
-    const endStr = formatForGCal(end);
-
-    const params = new URLSearchParams({
-      action: 'TEMPLATE',
-      text: ev.title,
-      dates: `${startStr}/${endStr}`,
-      details: ev.description,
-      location: ev.city
-
-// Gestion des onglets (univers + merch)
-document.querySelectorAll('.tabs').forEach(tabContainer => {
-  const buttons = tabContainer.querySelectorAll('.tab-btn');
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.tab;
-      if (!id) return;
-
-      // boutons actifs
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // panneaux dans la même section
-      const section = tabContainer.closest('section');
-      if (!section) return;
-
-      section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const panel = section.querySelector('#tab-' + id);
-      if (panel) panel.classList.add('active');
+  function formatEventDate(ev) {
+    var d = eventDate(ev);
+    if (isNaN(d.getTime())) return ev.date;
+    return d.toLocaleDateString('fr-FR', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
-  });
-});
-// ========== AGENDA / PROCHAIN ÉVÉNEMENT ==========
+  }
 
-async function loadNextEvent() {
-  const nextEventText = document.getElementById('nextEventText');
-  if (!nextEventText) return; // ne tourne que sur la home
+  // ===== CALENDRIER MENSUEL AGENDA =====
+  function initMonthlyCalendar() {
+    var calendarEl = document.querySelector('.calendar');
+    if (!calendarEl || !document.getElementById('eventsData')) return;
 
-  try {
-    const res = await fetch('agenda.html');
-    const html = await res.text();
+    var monthYearEl = document.getElementById('calendarMonthYear');
+    var gridEl = calendarEl.querySelector('.calendar-grid');
+    var prevBtn = document.getElementById('prevMonth');
+    var nextBtn = document.getElementById('nextMonth');
+    var eventDetail = document.getElementById('eventDetail');
+    var eventTitle = document.getElementById('eventTitle');
+    var eventMeta = document.getElementById('eventMeta');
+    var eventDescription = document.getElementById('eventDescription');
+    var eventGoogleLink = document.getElementById('eventGoogleLink');
+    if (!monthYearEl || !gridEl) return;
 
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, 'text/html');
+    var events = parseEvents(document);
 
-    const items = Array.from(doc.querySelectorAll('.event-item'));
-    if (items.length === 0) {
-      nextEventText.textContent = 'Aucun événement à venir n’est renseigné pour le moment.';
-      return;
-    }
+    // On ouvre le calendrier sur le mois du prochain événement à venir,
+    // sinon sur le mois en cours.
+    var now = new Date();
+    var upcoming = events
+      .filter(function (ev) { return eventDate(ev) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()); })
+      .sort(function (a, b) { return eventDate(a) - eventDate(b); });
+    var current = upcoming.length ? eventDate(upcoming[0]) : now;
+    current = new Date(current.getFullYear(), current.getMonth(), 1);
 
-    const now = new Date();
-    let best = null;
-    let bestDate = null;
+    function renderCalendar() {
+      var year = current.getFullYear();
+      var month = current.getMonth();
+      var monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+        'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+      monthYearEl.textContent = monthNames[month] + ' ' + year;
 
-    items.forEach(li => {
-      const dateStr = li.getAttribute('data-date');
-      const timeStr = li.getAttribute('data-time') || '00:00';
-      if (!dateStr) return;
+      gridEl.querySelectorAll('.calendar-day').forEach(function (d) { d.remove(); });
 
-      const date = new Date(dateStr + 'T' + timeStr + ':00');
-      if (isNaN(date.getTime()) || date < now) return;
+      var startingWeekday = (new Date(year, month, 1).getDay() + 6) % 7; // Lundi = 0
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      if (!bestDate || date < bestDate) {
-        bestDate = date;
-        best = li;
+      for (var i = 0; i < startingWeekday; i++) {
+        var empty = document.createElement('div');
+        empty.className = 'calendar-day';
+        gridEl.appendChild(empty);
       }
-    });
 
-    if (!best) {
-      nextEventText.textContent = 'Aucun événement à venir n’est renseigné pour le moment.';
-      return;
+      for (var day = 1; day <= daysInMonth; day++) {
+        var cell = document.createElement('div');
+        cell.className = 'calendar-day';
+
+        var num = document.createElement('div');
+        num.className = 'calendar-day-number';
+        num.textContent = day;
+        cell.appendChild(num);
+
+        var dateStr = year + '-' + String(month + 1).padStart(2, '0') +
+          '-' + String(day).padStart(2, '0');
+
+        events
+          .filter(function (ev) { return ev.date === dateStr; })
+          .forEach(function (ev) {
+            var chip = document.createElement('div');
+            chip.className = 'calendar-event';
+            chip.textContent = ev.title;
+            chip.addEventListener('click', function () { showEvent(ev); });
+            cell.appendChild(chip);
+          });
+
+        gridEl.appendChild(cell);
+      }
     }
 
-    const title = best.querySelector('strong')?.textContent || 'Événement';
-    const city = best.getAttribute('data-city') || '';
-    const dateStr = best.getAttribute('data-date');
-    const timeStr = best.getAttribute('data-time') || '';
+    function pad(n) { return String(n).padStart(2, '0'); }
 
-    nextEventText.textContent =
-      `${title} – ${dateStr} ${timeStr ? 'à ' + timeStr : ''}${city ? ' – ' + city : ''}`;
-  } catch (e) {
-    nextEventText.textContent = 'Impossible de charger le prochain événement pour le moment.';
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadNextEvent();
-});
-
-// ===== QUIZ ARBRE À 5 ÉTAGES =====
-
-const treeData = {
-  start: {
-    question: "Quand tu arrives dans un groupe en crise, on te reproche souvent de :",
-    options: [
-      { label: "Prendre trop vite le commandement.", next: "commandement" },
-      { label: "Vouloir apaiser tout le monde avant d'agir.", next: "apaiser" },
-      { label: "Observer longtemps sans parler.", next: "observer" },
-      { label: "Questionner les règles et les décisions.", next: "questionner" },
-      { label: "Bidouiller des solutions sans attendre l’accord de tous.", next: "bidouiller" }
-    ]
-  },
-
-  // ÉTAGE 2
-  commandement: {
-    question: "On te confie une mission dangereuse. Ta priorité absolue, c’est :",
-    options: [
-      { label: "Tenir la ligne, quoi qu’il en coûte.", next: "elfe_chemin" },
-      { label: "Éviter les pertes dans ton équipe, même si la mission échoue.", next: "fee_chemin" }
-    ]
-  },
-  apaiser: {
-    question: "Quel genre de \"réparation\" te parle le plus ?",
-    options: [
-      { label: "Panser des blessures physiques.", next: "fee_chemin" },
-      { label: "Apaiser les traumatismes, les cauchemars, les regrets.", next: "mage_chemin" }
-    ]
-  },
-  observer: {
-    question: "Quand tu observes, tu le fais surtout pour :",
-    options: [
-      { label: "Comprendre comment les choses fonctionnent concrètement.", next: "humain_chemin" },
-      { label: "Chercher des signes, des motifs, des prophéties cachées.", next: "mage_chemin" }
-    ]
-  },
-  questionner: {
-    question: "Face à une injustice flagrante, tu te vois plutôt :",
-    options: [
-      { label: "Organiser un mouvement sur le long terme.", next: "gnome_chemin" },
-      { label: "Mettre un coup de pied dans la fourmilière maintenant.", next: "elfe_chemin" }
-    ]
-  },
-  bidouiller: {
-    question: "Tu as quelques heures et du matériel limité. Tu fabriques :",
-    options: [
-      { label: "Un système pour mieux distribuer les ressources.", next: "gnome_chemin" },
-      { label: "Un gadget qui simplifie la vie de tout le monde.", next: "humain_chemin" }
-    ]
-  },
-
-  // ÉTAGE 3 : chemins intermédiaires (on affine)
-  elfe_chemin: {
-    question: "Qu’est-ce qui te fait le plus peur ?",
-    options: [
-      { label: "Décevoir ceux qui comptent sur toi en première ligne.", next: "elfe_fin" },
-      { label: "Être forcé·e de frapper des innocents.", next: "fee_fin" }
-    ]
-  },
-  fee_chemin: {
-    question: "Tu préfères soigner :",
-    options: [
-      { label: "Les corps : fractures, brûlures, épuisement.", next: "fee_fin" },
-      { label: "Les liens : trahisons, colères, pertes.", next: "mage_fin" }
-    ]
-  },
-  mage_chemin: {
-    question: "Si tu découvrais un énorme secret sur la Stare, tu :",
-    options: [
-      { label: "Le gardes, le temps de tout comprendre.", next: "mage_fin" },
-      { label: "Le partages avec un petit cercle de personnes clés.", next: "gnome_fin" }
-    ]
-  },
-  gnome_chemin: {
-    question: "On te donne les clés des réserves. Tu :",
-    options: [
-      { label: "Optimises tout, même si certains râlent.", next: "gnome_fin" },
-      { label: "Crées des marges cachées pour les plus fragiles.", next: "fee_fin" }
-    ]
-  },
-  humain_chemin: {
-    question: "Ce qui te fait le plus vibrer, c’est :",
-    options: [
-      { label: "Imaginer et construire des choses qui n’existent pas encore.", next: "humain_fin" },
-      { label: "Améliorer ce qui existe déjà pour le rendre plus juste.", next: "gnome_fin" }
-    ]
-  },
-
-  // ÉTAGES 4–5 : fins (peuple déterminé)
-  elfe_fin: {
-    result: {
-      peuple: "ELFE",
-      texte: "Tu ressembles aux elfes de la Stare : tu tiens la ligne, tu protèges les autres en première ligne, et tu refuses d’obéir les yeux fermés quand quelque chose sonne faux."
-    }
-  },
-  fee_fin: {
-    result: {
-      peuple: "FÉE",
-      texte: "Tu te rapproches des fées : tu sais que tout combat laisse des cicatrices, et tu consacres ton énergie à réparer, apaiser, recoudre ce qui peut encore l’être."
-    }
-  },
-  mage_fin: {
-    result: {
-      peuple: "MAGE",
-      texte: "Tu partages beaucoup avec les mages : tu observes, tu gardes des secrets le temps de comprendre, et tu sais que les histoires du passé peuvent sauver l’avenir."
-    }
-  },
-  gnome_fin: {
-    result: {
-      peuple: "GNOME",
-      texte: "Ton esprit ressemble à celui des gnomes : tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout."
-    }
-  },
-  humain_fin: {
-    result: {
-      peuple: "HUMAIN",
-      texte: "Tu es proche des humains de la Stare : tu improvises, tu inventes, tu bidouilles des solutions et tu refuses qu’on t’enferme dans une seule façon de faire."
-    }
-  }
-};
-
-function initTreeQuiz() {
-  const qEl = document.getElementById('treeQuestion');
-  const oEl = document.getElementById('treeOptions');
-  const rEl = document.getElementById('treeResult');
-  if (!qEl || !oEl || !rEl) return;
-
-  function renderNode(key) {
-    const node = treeData[key];
-    if (!node) return;
-
-    rEl.textContent = "";
-
-    // Feuille finale : on affiche le résultat
-    if (node.result) {
-      qEl.textContent = "Résultat :";
-      oEl.innerHTML = "";
-      const titre = document.createElement('strong');
-      titre.textContent = node.result.peuple + " · ";
-      const span = document.createElement('span');
-      span.textContent = node.result.texte;
-      rEl.innerHTML = "";
-      rEl.appendChild(titre);
-      rEl.appendChild(span);
-
-      const restart = document.createElement('button');
-      restart.textContent = "Recommencer le test";
-      restart.className = "btn-ghost";
-      restart.style.marginTop = "0.8rem";
-      restart.addEventListener('click', () => renderNode('start'));
-      oEl.appendChild(restart);
-      return;
+    function googleDates(ev) {
+      var start = eventDate(ev);
+      if (!ev.time) {
+        // Événement sur la journée entière
+        var endDay = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+        var fmtDay = function (d) {
+          return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+        };
+        return fmtDay(start) + '/' + fmtDay(endDay);
+      }
+      var end = ev.end
+        ? new Date(ev.date + 'T' + ev.end + ':00')
+        : new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      var fmt = function (d) {
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
+          'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+      };
+      return fmt(start) + '/' + fmt(end);
     }
 
-    // Question intermédiaire
-    qEl.textContent = node.question;
-    oEl.innerHTML = "";
-    node.options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.textContent = opt.label;
-      btn.addEventListener('click', () => renderNode(opt.next));
-      oEl.appendChild(btn);
-    });
+    function showEvent(ev) {
+      if (!eventDetail) return;
+      eventDetail.style.display = 'block';
+      if (eventTitle) eventTitle.textContent = ev.title;
+      if (eventMeta) {
+        var parts = [formatEventDate(ev)];
+        parts.push(ev.time ? 'à ' + ev.time.replace(':', 'h') : 'horaires à confirmer');
+        if (ev.city) parts.push(ev.city);
+        eventMeta.textContent = parts.join(' – ');
+      }
+      if (eventDescription) eventDescription.textContent = ev.description;
+      if (eventGoogleLink) {
+        var params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: ev.title,
+          dates: googleDates(ev),
+          details: ev.description,
+          location: ev.city
+        });
+        eventGoogleLink.href =
+          'https://calendar.google.com/calendar/render?' + params.toString();
+      }
+      eventDetail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    if (prevBtn) {
+      prevBtn.setAttribute('aria-label', 'Mois précédent');
+      prevBtn.addEventListener('click', function () {
+        current = new Date(current.getFullYear(), current.getMonth() - 1, 1);
+        renderCalendar();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.setAttribute('aria-label', 'Mois suivant');
+      nextBtn.addEventListener('click', function () {
+        current = new Date(current.getFullYear(), current.getMonth() + 1, 1);
+        renderCalendar();
+      });
+    }
+
+    renderCalendar();
+    if (upcoming.length) showEvent(upcoming[0]);
   }
 
-  renderNode('start');
-}
+  // ===== PROCHAIN ÉVÉNEMENT (page d'accueil) =====
+  async function loadNextEvent() {
+    var nextEventText = document.getElementById('nextEventText');
+    if (!nextEventText) return;
 
-document.addEventListener('DOMContentLoaded', initTreeQuiz);
+    try {
+      var res = await fetch('agenda.html');
+      if (!res.ok) return; // on garde le texte déjà affiché
+      var doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      var events = parseEvents(doc);
+      var today = new Date();
+      today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var upcoming = events
+        .filter(function (ev) { return eventDate(ev) >= today; })
+        .sort(function (a, b) { return eventDate(a) - eventDate(b); });
 
-// Menu mobile
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
+      if (!upcoming.length) {
+        nextEventText.textContent = 'Aucun événement à venir n’est renseigné pour le moment.';
+        return;
+      }
 
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('open');
-  });
-}
-
-// Cartes personnages qui se retournent au clic
-document.querySelectorAll('.flip-card').forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('flipped');
-  });
-});
-
-// Gestion des onglets (univers + merch)
-document.querySelectorAll('.tabs').forEach(tabContainer => {
-  const buttons = tabContainer.querySelectorAll('.tab-btn');
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.tab;
-      if (!id) return;
-
-      // boutons actifs
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // panneaux dans la même section
-      const section = tabContainer.closest('section');
-      if (!section) return;
-
-      section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const panel = section.querySelector('#tab-' + id);
-      if (panel) panel.classList.add('active');
-    });
-  });
-});
-
-// ===== QUIZ ARBRE À 5 ÉTAGES =====
-
-const treeData = {
-  start: {
-    question: "Quand tu arrives dans un groupe en crise, on te reproche souvent de :",
-    options: [
-      { label: "Prendre trop vite le commandement.", next: "commandement" },
-      { label: "Vouloir apaiser tout le monde avant d'agir.", next: "apaiser" },
-      { label: "Observer longtemps sans parler.", next: "observer" },
-      { label: "Questionner les règles et les décisions.", next: "questionner" },
-      { label: "Bidouiller des solutions sans attendre l’accord de tous.", next: "bidouiller" }
-    ]
-  },
-
-  // ÉTAGE 2
-  commandement: {
-    question: "On te confie une mission dangereuse. Ta priorité absolue, c’est :",
-    options: [
-      { label: "Tenir la ligne, quoi qu’il en coûte.", next: "elfe_chemin" },
-      { label: "Éviter les pertes dans ton équipe, même si la mission échoue.", next: "fee_chemin" }
-    ]
-  },
-  apaiser: {
-    question: "Quel genre de \"réparation\" te parle le plus ?",
-    options: [
-      { label: "Panser des blessures physiques.", next: "fee_chemin" },
-      { label: "Apaiser les traumatismes, les cauchemars, les regrets.", next: "mage_chemin" }
-    ]
-  },
-  observer: {
-    question: "Quand tu observes, tu le fais surtout pour :",
-    options: [
-      { label: "Comprendre comment les choses fonctionnent concrètement.", next: "humain_chemin" },
-      { label: "Chercher des signes, des motifs, des prophéties cachées.", next: "mage_chemin" }
-    ]
-  },
-  questionner: {
-    question: "Face à une injustice flagrante, tu te vois plutôt :",
-    options: [
-      { label: "Organiser un mouvement sur le long terme.", next: "gnome_chemin" },
-      { label: "Mettre un coup de pied dans la fourmilière maintenant.", next: "elfe_chemin" }
-    ]
-  },
-  bidouiller: {
-    question: "Tu as quelques heures et du matériel limité. Tu fabriques :",
-    options: [
-      { label: "Un système pour mieux distribuer les ressources.", next: "gnome_chemin" },
-      { label: "Un gadget qui simplifie la vie de tout le monde.", next: "humain_chemin" }
-    ]
-  },
-
-  // ÉTAGE 3 : chemins intermédiaires (on affine)
-  elfe_chemin: {
-    question: "Qu’est-ce qui te fait le plus peur ?",
-    options: [
-      { label: "Décevoir ceux qui comptent sur toi en première ligne.", next: "elfe_fin" },
-      { label: "Être forcé·e de frapper des innocents.", next: "fee_fin" }
-    ]
-  },
-  fee_chemin: {
-    question: "Tu préfères soigner :",
-    options: [
-      { label: "Les corps : fractures, brûlures, épuisement.", next: "fee_fin" },
-      { label: "Les liens : trahisons, colères, pertes.", next: "mage_fin" }
-    ]
-  },
-  mage_chemin: {
-    question: "Si tu découvrais un énorme secret sur la Stare, tu :",
-    options: [
-      { label: "Le gardes, le temps de tout comprendre.", next: "mage_fin" },
-      { label: "Le partages avec un petit cercle de personnes clés.", next: "gnome_fin" }
-    ]
-  },
-  gnome_chemin: {
-    question: "On te donne les clés des réserves. Tu :",
-    options: [
-      { label: "Optimises tout, même si certains râlent.", next: "gnome_fin" },
-      { label: "Crées des marges cachées pour les plus fragiles.", next: "fee_fin" }
-    ]
-  },
-  humain_chemin: {
-    question: "Ce qui te fait le plus vibrer, c’est :",
-    options: [
-      { label: "Imaginer et construire des choses qui n’existent pas encore.", next: "humain_fin" },
-      { label: "Améliorer ce qui existe déjà pour le rendre plus juste.", next: "gnome_fin" }
-    ]
-  },
-
-  // ÉTAGES 4–5 : fins (peuple déterminé)
-  elfe_fin: {
-    result: {
-      peuple: "ELFE",
-      texte: "Tu ressembles aux elfes de la Stare : tu tiens la ligne, tu protèges les autres en première ligne, et tu refuses d’obéir les yeux fermés quand quelque chose sonne faux."
-    }
-  },
-  fee_fin: {
-    result: {
-      peuple: "FÉE",
-      texte: "Tu te rapproches des fées : tu sais que tout combat laisse des cicatrices, et tu consacres ton énergie à réparer, apaiser, recoudre ce qui peut encore l’être."
-    }
-  },
-  mage_fin: {
-    result: {
-      peuple: "MAGE",
-      texte: "Tu partages beaucoup avec les mages : tu observes, tu gardes des secrets le temps de comprendre, et tu sais que les histoires du passé peuvent sauver l’avenir."
-    }
-  },
-  gnome_fin: {
-    result: {
-      peuple: "GNOME",
-      texte: "Ton esprit ressemble à celui des gnomes : tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout."
-    }
-  },
-  humain_fin: {
-    result: {
-      peuple: "HUMAIN",
-      texte: "Tu es proche des humains de la Stare : tu improvises, tu inventes, tu bidouilles des solutions et tu refuses qu’on t’enferme dans une seule façon de faire."
+      var ev = upcoming[0];
+      var text = ev.title + ' – ' + formatEventDate(ev);
+      if (ev.city) text += ' – ' + ev.city;
+      text += ev.time ? ' à ' + ev.time.replace(':', 'h') : '. Horaires à confirmer.';
+      nextEventText.textContent = text;
+    } catch (e) {
+      // En cas d'échec, le texte statique de la page reste affiché.
     }
   }
-};
 
-function initTreeQuiz() {
-  const qEl = document.getElementById('treeQuestion');
-  const oEl = document.getElementById('treeOptions');
-  const rEl = document.getElementById('treeResult');
-  if (!qEl || !oEl || !rEl) return;
+  // ===== QUIZ ARBRE À 5 ÉTAGES =====
+  var treeData = {
+    start: {
+      question: 'Quand tu arrives dans un groupe en crise, on te reproche souvent de :',
+      options: [
+        { label: 'Prendre trop vite le commandement.', next: 'commandement' },
+        { label: 'Vouloir apaiser tout le monde avant d’agir.', next: 'apaiser' },
+        { label: 'Observer longtemps sans parler.', next: 'observer' },
+        { label: 'Questionner les règles et les décisions.', next: 'questionner' },
+        { label: 'Bidouiller des solutions sans attendre l’accord de tous.', next: 'bidouiller' }
+      ]
+    },
+    commandement: {
+      question: 'On te confie une mission dangereuse. Ta priorité absolue, c’est :',
+      options: [
+        { label: 'Tenir la ligne, quoi qu’il en coûte.', next: 'elfe_chemin' },
+        { label: 'Éviter les pertes dans ton équipe, même si la mission échoue.', next: 'fee_chemin' }
+      ]
+    },
+    apaiser: {
+      question: 'Quel genre de « réparation » te parle le plus ?',
+      options: [
+        { label: 'Panser des blessures physiques.', next: 'fee_chemin' },
+        { label: 'Apaiser les traumatismes, les cauchemars, les regrets.', next: 'mage_chemin' }
+      ]
+    },
+    observer: {
+      question: 'Quand tu observes, tu le fais surtout pour :',
+      options: [
+        { label: 'Comprendre comment les choses fonctionnent concrètement.', next: 'humain_chemin' },
+        { label: 'Chercher des signes, des motifs, des prophéties cachées.', next: 'mage_chemin' }
+      ]
+    },
+    questionner: {
+      question: 'Face à une injustice flagrante, tu te vois plutôt :',
+      options: [
+        { label: 'Organiser un mouvement sur le long terme.', next: 'gnome_chemin' },
+        { label: 'Mettre un coup de pied dans la fourmilière maintenant.', next: 'elfe_chemin' }
+      ]
+    },
+    bidouiller: {
+      question: 'Tu as quelques heures et du matériel limité. Tu fabriques :',
+      options: [
+        { label: 'Un système pour mieux distribuer les ressources.', next: 'gnome_chemin' },
+        { label: 'Un gadget qui simplifie la vie de tout le monde.', next: 'humain_chemin' }
+      ]
+    },
+    elfe_chemin: {
+      question: 'Qu’est-ce qui te fait le plus peur ?',
+      options: [
+        { label: 'Décevoir ceux qui comptent sur toi en première ligne.', next: 'elfe_fin' },
+        { label: 'Être forcé·e de frapper des innocents.', next: 'fee_fin' }
+      ]
+    },
+    fee_chemin: {
+      question: 'Tu préfères soigner :',
+      options: [
+        { label: 'Les corps : fractures, brûlures, épuisement.', next: 'fee_fin' },
+        { label: 'Les liens : trahisons, colères, pertes.', next: 'mage_fin' }
+      ]
+    },
+    mage_chemin: {
+      question: 'Si tu découvrais un énorme secret sur la Stare, tu :',
+      options: [
+        { label: 'Le gardes, le temps de tout comprendre.', next: 'mage_fin' },
+        { label: 'Le partages avec un petit cercle de personnes clés.', next: 'gnome_fin' }
+      ]
+    },
+    gnome_chemin: {
+      question: 'On te donne les clés des réserves. Tu :',
+      options: [
+        { label: 'Optimises tout, même si certains râlent.', next: 'gnome_fin' },
+        { label: 'Crées des marges cachées pour les plus fragiles.', next: 'fee_fin' }
+      ]
+    },
+    humain_chemin: {
+      question: 'Ce qui te fait le plus vibrer, c’est :',
+      options: [
+        { label: 'Imaginer et construire des choses qui n’existent pas encore.', next: 'humain_fin' },
+        { label: 'Améliorer ce qui existe déjà pour le rendre plus juste.', next: 'gnome_fin' }
+      ]
+    },
+    elfe_fin: {
+      result: {
+        peuple: 'ELFE',
+        texte: 'Tu ressembles aux elfes de la Stare : tu tiens la ligne, tu protèges les autres en première ligne, et tu refuses d’obéir les yeux fermés quand quelque chose sonne faux.'
+      }
+    },
+    fee_fin: {
+      result: {
+        peuple: 'FÉE',
+        texte: 'Tu te rapproches des fées : tu sais que tout combat laisse des cicatrices, et tu consacres ton énergie à réparer, apaiser, recoudre ce qui peut encore l’être.'
+      }
+    },
+    mage_fin: {
+      result: {
+        peuple: 'MAGE',
+        texte: 'Tu partages beaucoup avec les mages : tu observes, tu gardes des secrets le temps de comprendre, et tu sais que les histoires du passé peuvent sauver l’avenir.'
+      }
+    },
+    gnome_fin: {
+      result: {
+        peuple: 'GNOME',
+        texte: 'Ton esprit ressemble à celui des gnomes : tu pèses chaque ressource, tu vois les conséquences à long terme et tu construis des plans qui tiennent debout.'
+      }
+    },
+    humain_fin: {
+      result: {
+        peuple: 'HUMAIN',
+        texte: 'Tu es proche des humains de la Stare : tu improvises, tu inventes, tu bidouilles des solutions et tu refuses qu’on t’enferme dans une seule façon de faire.'
+      }
+    }
+  };
 
-  function renderNode(key) {
-    const node = treeData[key];
-    if (!node) return;
+  function initTreeQuiz() {
+    var qEl = document.getElementById('treeQuestion');
+    var oEl = document.getElementById('treeOptions');
+    var rEl = document.getElementById('treeResult');
+    if (!qEl || !oEl || !rEl) return;
 
-    rEl.textContent = "";
+    function renderNode(key) {
+      var node = treeData[key];
+      if (!node) return;
+      rEl.textContent = '';
 
-    // Feuille finale : on affiche le résultat
-    if (node.result) {
-      qEl.textContent = "Résultat :";
-      oEl.innerHTML = "";
-      const titre = document.createElement('strong');
-      titre.textContent = node.result.peuple + " · ";
-      const span = document.createElement('span');
-      span.textContent = node.result.texte;
-      rEl.innerHTML = "";
-      rEl.appendChild(titre);
-      rEl.appendChild(span);
+      if (node.result) {
+        qEl.textContent = 'Résultat :';
+        oEl.innerHTML = '';
+        var titre = document.createElement('strong');
+        titre.textContent = node.result.peuple + ' · ';
+        var span = document.createElement('span');
+        span.textContent = node.result.texte;
+        rEl.appendChild(titre);
+        rEl.appendChild(span);
 
-      const restart = document.createElement('button');
-      restart.textContent = "Recommencer le test";
-      restart.className = "btn-ghost";
-      restart.style.marginTop = "0.8rem";
-      restart.addEventListener('click', () => renderNode('start'));
-      oEl.appendChild(restart);
-      return;
+        var restart = document.createElement('button');
+        restart.type = 'button';
+        restart.textContent = 'Recommencer le test';
+        restart.className = 'btn-ghost';
+        restart.style.marginTop = '0.8rem';
+        restart.addEventListener('click', function () { renderNode('start'); });
+        oEl.appendChild(restart);
+        return;
+      }
+
+      qEl.textContent = node.question;
+      oEl.innerHTML = '';
+      node.options.forEach(function (opt) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt.label;
+        btn.addEventListener('click', function () { renderNode(opt.next); });
+        oEl.appendChild(btn);
+      });
     }
 
-    // Question intermédiaire
-    qEl.textContent = node.question;
-    oEl.innerHTML = "";
-    node.options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.textContent = opt.label;
-      btn.addEventListener('click', () => renderNode(opt.next));
-      oEl.appendChild(btn);
-    });
+    renderNode('start');
   }
-
-  renderNode('start');
-}
-
-document.addEventListener('DOMContentLoaded', initTreeQuiz);
+})();
