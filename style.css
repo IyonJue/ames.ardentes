@@ -1267,3 +1267,26 @@ footer {
 .explorer-card:hover { border-color: var(--accent); }
 .explorer-card h3 { color: var(--accent); margin-bottom: 0.4rem; }
 .explorer-card p { color: var(--muted); line-height: 1.5; font-size: 0.92rem; }
+
+/* ====== ARBRE GÉNÉALOGIQUE PERSONNAGES ====== */
+.family-tree { position: relative; padding: 0.5rem 0 1.5rem; }
+.family-tree::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 1rem;
+  width: 2px; transform: translateX(-50%);
+  background: linear-gradient(var(--accent), transparent);
+  opacity: 0.45;
+}
+.tree-label {
+  position: relative; text-align: center; color: var(--accent);
+  font-variant: small-caps; letter-spacing: 0.08em; margin: 1.4rem 0 0.7rem;
+}
+.tree-label::before {
+  content: ""; display: block; width: 9px; height: 9px; margin: 0 auto 0.45rem;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent);
+}
+.tree-row {
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 1.1rem; margin-bottom: 0.5rem;
+}
+.tree-row .flip-card { width: 210px; max-width: 44vw; }
+@media (max-width: 560px) { .tree-row .flip-card { width: 150px; } }
