@@ -11,7 +11,43 @@
     loadNextEvent();
     initTreeQuiz();
     initEncyclopedia();
+    initCharacterSearch();
   });
+
+  // ===== RECHERCHE PERSONNAGES =====
+  function initCharacterSearch() {
+    var search = document.getElementById('persoSearch');
+    var count = document.getElementById('persoCount');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#personnages .flip-card'));
+    if (!search || !cards.length) return;
+    function normalize(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    search.addEventListener('input', function () {
+      var query = normalize(search.value.trim());
+      var visible = 0;
+      cards.forEach(function (card) {
+        var match = !query || normalize(card.textContent).indexOf(query) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) visible += 1;
+      });
+      document.querySelectorAll('#personnages .personnages-grid').forEach(function (grid) {
+        var anyVisible = Array.prototype.some.call(grid.querySelectorAll('.flip-card'), function (c) {
+          return c.style.display !== 'none';
+        });
+        grid.style.display = anyVisible ? '' : 'none';
+        var title = grid.previousElementSibling;
+        if (title && title.classList.contains('personnages-section')) {
+          title.style.display = anyVisible ? '' : 'none';
+        }
+      });
+      if (count) {
+        count.textContent = query
+          ? visible + (visible > 1 ? ' personnages trouvés' : ' personnage trouvé')
+          : '';
+      }
+    });
+  }
 
   // ===== ENCYCLOPÉDIE DE LA STARE =====
   function initEncyclopedia() {

@@ -2,8 +2,8 @@
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>Âmes ardentes – Personnages</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Site officiel de l’univers d’Âmes ardentes : la Stare, ses peuples, ses personnages et les bonus.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Tous les personnages d'Âmes ardentes : Cydia, Licya, Ojin, Okin, Abjen, Yart, Jussylia, Jara et toutes les figures de la Stare, sans spoilers.">
+  <link rel="stylesheet" href="style.css?v=20261224b">
   <link rel="icon" type="image/svg+xml" href="nav-logo-mark.svg">
 </head>
 <body>
@@ -28,29 +28,31 @@
 
   <main>
     <section id="personnages" class="theme-elfes">
-      <h2><span class="section-title-frame">Personnages principaux</span></h2>
-      <p>Clique sur un portrait pour retourner la carte et découvrir le personnage, sans spoilers.</p>
+      <h2><span class="section-title-frame">Tous les personnages</span></h2>
+      <p>
+        Les 31 personnages et figures de la Stare, des héros aux légendes. Clique sur une carte
+        pour la retourner et découvrir le personnage, sans spoilers.
+      </p>
+      <div class="ency-tools">
+        <input type="search" id="persoSearch" placeholder="Chercher un personnage… (Cydia, Sardek, Val…)" aria-label="Chercher un personnage">
+      </div>
+      <p class="ency-count" id="persoCount" aria-live="polite"></p>
 
+      <h3 class="personnages-section">Personnages principaux</h3>
       <div class="grid-3 personnages-grid">
-        <!-- Cydia -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
-              <img src="cydia.jpg" alt="Cydia">
-              <div class="flip-name">Cydia</div>
+              <img src="cydia.jpg" alt="Cydia Pinabarles">
+              <div class="flip-name">Cydia Pinabarles</div>
             </div>
             <div class="flip-back">
               <h3>Cydia Pinabarles</h3>
               <p><strong>Elfe · colonel</strong></p>
-              <p>
-                Formée pour obéir et tenir la ligne, Cydia commence à regarder les ordres
-                du Conseil d’un œil moins docile. Jusqu’où peut-on obéir sans se renier ?
-              </p>
+              <p>Formée pour obéir et tenir la ligne, Cydia commence à regarder les ordres du Conseil d’un œil moins docile. Jusqu’où peut-on obéir sans se renier ?</p>
             </div>
           </div>
         </div>
-
-        <!-- Licya -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
@@ -60,15 +62,10 @@
             <div class="flip-back">
               <h3>Licya</h3>
               <p><strong>Jeune elfe</strong></p>
-              <p>
-                Vive, curieuse et marquée par le feu dès l’enfance, Licya pose les questions
-                que les adultes préfèrent éviter. Et elle n’aime pas qu’on lui réponde à moitié.
-              </p>
+              <p>Vive, curieuse et marquée par le feu dès l’enfance, Licya pose les questions que les adultes préfèrent éviter. Et elle n’aime pas qu’on lui réponde à moitié.</p>
             </div>
           </div>
         </div>
-
-        <!-- Ojin -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
@@ -78,15 +75,10 @@
             <div class="flip-back">
               <h3>Ojin</h3>
               <p><strong>Elfe · apprenti archer</strong></p>
-              <p>
-                Le plus discret des jumeaux. Ojin observe, vise juste et parle peu,
-                mais il ne rate presque rien, ni avec son arc, ni avec ses yeux.
-              </p>
+              <p>Le plus discret des jumeaux. Ojin observe, vise juste et parle peu, mais il ne rate presque rien, ni avec son arc, ni avec ses yeux.</p>
             </div>
           </div>
         </div>
-
-        <!-- Okin -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
@@ -96,15 +88,10 @@
             <div class="flip-back">
               <h3>Okin</h3>
               <p><strong>Elfe · apprenti épéiste</strong></p>
-              <p>
-                Le plus frontal des jumeaux. Humour, courage et cœur énorme :
-                Okin fonce d’abord, réfléchit ensuite, et s’excuse rarement.
-              </p>
+              <p>Le plus frontal des jumeaux. Humour, courage et cœur énorme : Okin fonce d’abord, réfléchit ensuite, et s’excuse rarement.</p>
             </div>
           </div>
         </div>
-
-        <!-- Abjen -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
@@ -114,15 +101,10 @@
             <div class="flip-back">
               <h3>Abjen</h3>
               <p><strong>Mage · gardien des souvenirs</strong></p>
-              <p>
-                Calme et posé, Abjen veille sur ce que les autres préfèrent oublier.
-                Il connaît le poids des souvenirs, et celui des secrets qu’ils contiennent.
-              </p>
+              <p>Calme et posé, Abjen veille sur ce que les autres préfèrent oublier. Il connaît le poids des souvenirs, et celui des secrets qu’ils contiennent.</p>
             </div>
           </div>
         </div>
-
-        <!-- Yart -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
@@ -132,33 +114,23 @@
             <div class="flip-back">
               <h3>Yart</h3>
               <p><strong>Elfe · jeune soldat</strong></p>
-              <p>
-                Cheveux blancs, allure fragile, volonté de fer. Yart apprend le métier
-                des armes sous l’œil exigeant de Cydia, et il compte bien faire ses preuves.
-              </p>
+              <p>Cheveux blancs, allure fragile, volonté de fer. Yart apprend le métier des armes sous l’œil exigeant de Cydia, et il compte bien faire ses preuves.</p>
             </div>
           </div>
         </div>
-
-        <!-- Jussylia -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
-              <img src="jussylia.svg" alt="Jussylia">
+              <img src="jussylia.svg" alt="Jussylia, dite Jussy">
               <div class="flip-name">Jussylia</div>
             </div>
             <div class="flip-back">
               <h3>Jussylia, dite Jussy</h3>
               <p><strong>Humaine · jeune inventrice</strong></p>
-              <p>
-                Mécanique, prothèses et automatisation : quand un problème résiste,
-                Jussy fabrique la solution. Ses mains racontent déjà mille inventions.
-              </p>
+              <p>Mécanique, prothèses et automatisation : quand un problème résiste, Jussy fabrique la solution. Ses mains racontent déjà mille inventions.</p>
             </div>
           </div>
         </div>
-
-        <!-- Jara -->
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-front">
@@ -168,19 +140,339 @@
             <div class="flip-back">
               <h3>Jara</h3>
               <p><strong>Mage</strong></p>
-              <p>
-                Silhouette encapuchonnée, présence inquiétante. Avec Jara, on ne sait
-                jamais vraiment de quel côté elle penche, ni ce qu’elle prépare.
-              </p>
+              <p>Silhouette encapuchonnée, présence inquiétante. Avec Jara, on ne sait jamais vraiment de quel côté elle penche, ni ce qu’elle prépare.</p>
             </div>
           </div>
         </div>
       </div>
+      <h3 class="personnages-section">La famille Pinabarles</h3>
+      <div class="grid-3 personnages-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">D</div><div class="role">Père de Cydia</div></div>
+              <div class="flip-name">Durest Pinabarles</div>
+            </div>
+            <div class="flip-back">
+              <h3>Durest Pinabarles</h3>
+              <p><strong>Père de Cydia</strong></p>
+              <p>Il tient le foyer, prépare le thé et raffole des entendeurs, ces petites billes humaines qui permettent d’entendre n’importe quel son.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">M</div><div class="role">Mère de Cydia · enseignante</div></div>
+              <div class="flip-name">Mardaous Pinabarles</div>
+            </div>
+            <div class="flip-back">
+              <h3>Mardaous Pinabarles</h3>
+              <p><strong>Mère de Cydia · enseignante</strong></p>
+              <p>Enseignante à l’école elfique, là où les jeunes elfes apprennent, entre autres, l’histoire officielle de la Stare.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="personnages-section">Les grands généraux</h3>
+      <div class="grid-3 personnages-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">F</div><div class="role">Grande générale</div></div>
+              <div class="flip-name">Farnit</div>
+            </div>
+            <div class="flip-back">
+              <h3>Farnit, la sévère</h3>
+              <p><strong>Grande générale</strong></p>
+              <p>Elle siège au Grand Conseil, l’instance d’autorité de la Stare. Son épithète dit tout de sa réputation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">A</div><div class="role">Grand général</div></div>
+              <div class="flip-name">Aramis</div>
+            </div>
+            <div class="flip-back">
+              <h3>Aramis, le persévérant</h3>
+              <p><strong>Grand général</strong></p>
+              <p>Adjoint de Farnit pour représenter les elfes, futur membre de la table des accords.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">D</div><div class="role">Grand général</div></div>
+              <div class="flip-name">Darjus</div>
+            </div>
+            <div class="flip-back">
+              <h3>Darjus, le sage</h3>
+              <p><strong>Grand général</strong></p>
+              <p>Grand juge pour les conflits de grande envergure, il est aussi chargé des formations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">S</div><div class="role">Grande générale</div></div>
+              <div class="flip-name">Sardek</div>
+            </div>
+            <div class="flip-back">
+              <h3>Sardek, la guerrière</h3>
+              <p><strong>Grande générale</strong></p>
+              <p>La plus proche de l’armée : elle transmet les ordres aux colonels et accueille les nouvelles recrues. « Soyez en paix. »</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">G</div><div class="role">Ancien grand général</div></div>
+              <div class="flip-name">Gamim</div>
+            </div>
+            <div class="flip-back">
+              <h3>Gamim</h3>
+              <p><strong>Ancien grand général</strong></p>
+              <p>Démissionnaire, il n’a plus donné de nouvelles depuis son retrait. Une référence, dit-on, en matière de capture de gobelins.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="personnages-section">Officiers et soldats elfes</h3>
+      <div class="grid-3 personnages-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">I</div><div class="role">Supérieur elfique</div></div>
+              <div class="flip-name">Irdis</div>
+            </div>
+            <div class="flip-back">
+              <h3>Irdis</h3>
+              <p><strong>Supérieur elfique</strong></p>
+              <p>Un supérieur hiérarchique dont on dit qu’il n’est « pas un tyran malhonnête ». Ce qui, dans l’armée elfique, est déjà un compliment.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">M</div><div class="role">Soldate</div></div>
+              <div class="flip-name">Misan</div>
+            </div>
+            <div class="flip-back">
+              <h3>Misan</h3>
+              <p><strong>Soldate</strong></p>
+              <p>Soldate de la même unité que Cydia, casque de même couleur : la couleur du casque indique l’unité d’appartenance.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">D</div><div class="role">Soldat</div></div>
+              <div class="flip-name">Driksach</div>
+            </div>
+            <div class="flip-back">
+              <h3>Driksach</h3>
+              <p><strong>Soldat</strong></p>
+              <p>Grand, cheveux bouclés « en nuage », il guide les recrues lors de leur première visite à la base.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">R</div><div class="role">Sergente</div></div>
+              <div class="flip-name">Rink</div>
+            </div>
+            <div class="flip-back">
+              <h3>Rink</h3>
+              <p><strong>Sergente</strong></p>
+              <p>Sergente d’Okin, réputée droite et honnête.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">F</div><div class="role">Caporal</div></div>
+              <div class="flip-name">Fastir</div>
+            </div>
+            <div class="flip-back">
+              <h3>Fastir</h3>
+              <p><strong>Caporal</strong></p>
+              <p>Caporal à l’air hautain, supérieur de la troisième brigade de sécurité.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">K</div><div class="role">Sergente</div></div>
+              <div class="flip-name">Knite</div>
+            </div>
+            <div class="flip-back">
+              <h3>Knite</h3>
+              <p><strong>Sergente</strong></p>
+              <p>Sergente de la troisième brigade de sécurité, aux côtés de Fastir.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">H</div><div class="role">Soldat</div></div>
+              <div class="flip-name">Haod</div>
+            </div>
+            <div class="flip-back">
+              <h3>Haod</h3>
+              <p><strong>Soldat</strong></p>
+              <p>Camarade de promotion affecté à la sécurité intérieure.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">S</div><div class="role">Soldat</div></div>
+              <div class="flip-name">Sorep</div>
+            </div>
+            <div class="flip-back">
+              <h3>Sorep</h3>
+              <p><strong>Soldat</strong></p>
+              <p>Camarade de promotion affecté à la sécurité intérieure.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">R</div><div class="role">Soldate</div></div>
+              <div class="flip-name">Rihde</div>
+            </div>
+            <div class="flip-back">
+              <h3>Rihde</h3>
+              <p><strong>Soldate</strong></p>
+              <p>Camarade de promotion affectée à la sécurité. Elle admire Ojin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="personnages-section">Chez les mages</h3>
+      <div class="grid-3 personnages-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">G</div><div class="role">Aînée de la vallée des mages</div></div>
+              <div class="flip-name">Grand-mère</div>
+            </div>
+            <div class="flip-back">
+              <h3>Grand-mère</h3>
+              <p><strong>Aînée de la vallée des mages</strong></p>
+              <p>Appelée ainsi par tous les habitants de la vallée pour son extrême sagesse et sa bonté. Son don du savant lui permet de poser une question par cycle, et d’en connaître aussitôt la réponse.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">V</div><div class="role">Mage</div></div>
+              <div class="flip-name">Velmos</div>
+            </div>
+            <div class="flip-back">
+              <h3>Velmos</h3>
+              <p><strong>Mage</strong></p>
+              <p>Frère de Jara. Il porte la même cape que les mages de la vallée.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">H</div><div class="role">Mage des récits anciens</div></div>
+              <div class="flip-name">Herty</div>
+            </div>
+            <div class="flip-back">
+              <h3>Herty</h3>
+              <p><strong>Mage des récits anciens</strong></p>
+              <p>Mage d’un récit ancien, au don d’invisibilité. Son épouse pratiquait l’alchimie.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="personnages-section">Chez les humains</h3>
+      <div class="grid-3 personnages-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">V</div><div class="role">Robot assistant de Jussylia</div></div>
+              <div class="flip-name">Val</div>
+            </div>
+            <div class="flip-back">
+              <h3>Val</h3>
+              <p><strong>Robot assistant de Jussylia</strong></p>
+              <p>Boîte de conserve aux dizaines de tentacules mécaniques, « couteau suisse animé » : il ne parle pas, mais imprime ses réponses comme une véritable encyclopédie.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="personnages-section">Légendes et mystères</h3>
+      <div class="grid-3 personnages-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">A</div><div class="role">Impératrice des sirènes</div></div>
+              <div class="flip-name">Adari</div>
+            </div>
+            <div class="flip-back">
+              <h3>Adari</h3>
+              <p><strong>Impératrice des sirènes</strong></p>
+              <p>Souveraine de l’Empire des Sirènes, au bord de la mer. Le Tome I ne fait que l’effleurer : son histoire reste à découvrir.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">R</div><div class="role">Figure des récits anciens</div></div>
+              <div class="flip-name">Retsha</div>
+            </div>
+            <div class="flip-back">
+              <h3>Retsha</h3>
+              <p><strong>Figure des récits anciens</strong></p>
+              <p>Citée dans les récits et les bonus de l’univers. Elle envie les titans : « eux au moins ils ont la paix, personne ne va les chercher ».</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-monogram"><img src="nav-logo-mark.svg" alt=""><div class="initiale">c</div><div class="role">Personnage de légende</div></div>
+              <div class="flip-name">Le chef de la tribu des gnomes</div>
+            </div>
+            <div class="flip-back">
+              <h3>Le chef de la tribu des gnomes</h3>
+              <p><strong>Personnage de légende</strong></p>
+              <p>Non nommé, il aurait tenu une conférence de plusieurs lunes, sans boire ni manger, pour convaincre les siens d’abandonner les massacres.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr-fantasy"></div>
+      <p>
+        Et toi, de quel peuple ferais-tu partie ? Fais le <a href="voc-quiz.html">test de vocation</a>,
+        ou perds-toi dans l'<a href="univers.html">encyclopédie de la Stare</a>.
+      </p>
     </section>
   </main>
 
   <footer>
     © 2025–2026 – Iyon Jue · Âmes ardentes. Tous droits réservés.
   </footer>
-  <script src="site.js?v=20261224"></script>
+  <script src="site.js?v=20261224e"></script>
 </body></html>
